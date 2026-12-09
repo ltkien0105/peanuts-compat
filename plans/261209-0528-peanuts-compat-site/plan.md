@@ -38,8 +38,8 @@ It lives in the public repository `ltkien0105/peanuts-compat`, is built with Ast
 | # | Phase | Status | Effort |
 |---|-------|--------|--------|
 | 1 | [Repo and upstream sync](./phase-01-repo-and-upstream-sync.md) | Completed | 4h |
-| 2 | [Issue harvester](./phase-02-issue-harvester.md) | Pending | 1d |
-| 3 | [Compatibility pages](./phase-03-compatibility-pages.md) | Pending | 1d |
+| 2 | [Issue harvester](./phase-02-issue-harvester.md) | Completed | 1d |
+| 3 | [Compatibility pages](./phase-03-compatibility-pages.md) | Completed | 1d |
 | 4 | [Log Doctor](./phase-04-log-doctor.md) | Pending | 1d |
 | 5 | [CI and deploy](./phase-05-ci-and-deploy.md) | Pending | 4h |
 

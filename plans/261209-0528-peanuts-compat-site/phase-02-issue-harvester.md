@@ -1,7 +1,7 @@
 ---
 phase: 2
 title: "Issue harvester"
-status: pending
+status: completed
 priority: P2
 effort: "1d"
 dependencies: [1]
@@ -33,6 +33,14 @@ dependencies: [1]
 3. Attachments: find `user-attachments/files/...` links ending in `.log`, `.txt` or `.zip` in the body and comments. Download each to a temporary folder, run the vendored `log_digest.py --json`, keep the fields above, delete the folder. Cap at 64 MiB per file as upstream does. Where an issue has several logs, keep the first log of the issue's own title ID and count the rest.
 4. Incremental: `cache.json` keeps `updated` per issue; an issue not updated since is not fetched again.
 5. Write `reports.json` sorted by issue number, with `generated` and the upstream `COMMIT`.
+
+## Found while building (2026-12-09)
+
+- Two form layouts: issues up to late November use an older form (`Phone`, `Chip and RAM`, `Game title ID and version`, `Log`); `LEGACY_LABELS` in `tools/harvest.py` maps them.
+- Save zips and build logs share the attachment URL form: only files in the log field, or named like a run log (`<title ID>-<date>-<time>`), are digested; `build-log-*` and `*.digest.*` are skipped.
+- Some reporters leave the form's first game picked: when no log names the form's title ID, the first log is used and the game and its version come from the log (`title_from_log`).
+- Network errors and 5xx are retried; an attachment that is gone (403/404/410) is cached as a failed digest; anything else stops the run.
+- First full run: 1,081 issues, 480 Game problem records, 320 logs digested in about 6 minutes.
 
 ## Verification
 

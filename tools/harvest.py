@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+"""Build data/reports.json: one record per Game problem issue of igawa6/peanuts-native, open and closed.
+
+Fields come from the issue form; where a run log is attached, upstream's own log_digest.py reads it and only its fields are kept
+(never log lines). data/cache.json keeps each issue's last update and each log's digest, so a daily run fetches only what changed.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from issue_form import parse_form  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = 'igawa6/peanuts-native'
+API = 'https://api.github.com'
+DIGEST = ROOT / 'upstream/dm/tools/log_digest.py'
+COMMIT_FILE = ROOT / 'upstream/COMMIT'
+GAMES_JSON = ROOT / 'upstream/peanuts/games.json'
+DATA = ROOT / 'data'
+MAX_LOG = 64 << 20          # upstream's cap for a log file
+RECENT = 40                 # the newest issues that must hold at least one Game problem form
+TRIES = 4                   # attempts for a request that fails on the network or with a 5xx
+GONE = (403, 404, 410)      # an attachment that is gone stays gone: cached as a failed digest
+
+# The form before its current layout (issues up to late November 2026): heading -> field id
+LEGACY_LABELS = {
+    'Phone': 'model',
+    'Chip and RAM': 'chip',
+    'Android version': 'android',
+    'GPU driver (Settings › GPU driver)': 'driver',
+    'Driver version, if custom': 'driver_version',
+    'Game title ID and version': 'game_other',
+    'Peanuts Native release': 'release',
+    'Log': 'log',
+}
+LEGACY_MARK = 'Game title ID and version'
+
+LOG_BUILD = re.compile(r'\bversion (\d+)\b')
+HEADING = re.compile(r'^### (.+?)\s*$', re.M)
+TID = re.compile(r'\b(0100[0-9A-Fa-f]{12})\b')
+GAME_PICK = re.compile(r'^(.*?)\s+(\S+)\s+\((0100[0-9A-Fa-f]{12})\)$')
+VERSION = re.compile(r'\b(v\d{4,}|\d+(?:\.\d+)+[a-z]?)\b')
+ATTACHMENT = re.compile(r'https://github\.com/user-attachments/files/\d+/([^\s)\]>"]+)')
+RUN_LOG_NAME = re.compile(r'^0100[0-9A-Fa-f]{12}-\d{8}-\d{6}.*\.(?:log|txt|zip)$', re.I)
+LOG_EXT = re.compile(r'\.(?:log|txt|zip)$', re.I)
+NOT_RUN_LOG = re.compile(r'^build-log-|\.digest\.', re.I)     # build logs and saved digests are not run logs
+CUSTOM_DRIVER = re.compile(r'^custom \((?:DM_VK_DRIVER )?(.+)\)$')
+FINE = ('stopped', 'normal_exit', 'cut_short')
+# log_digest verdict kinds in wiki/Device-Reports.md's words
+FAIL_WORDS = {'driver_lost': 'GPU driver lost', 'crashed': 'crash', 'java_crash': 'crash (the app)', 'out_of_memory': 'out of memory',
+              'killed': 'killed by Android', 'hang': 'hang', 'anr': 'not responding', 'host_fatal': 'host error', 'host_error': 'host error'}
+FRAME_LOOP = 8              # log_digest's stage number of the game's frame loop
+SLOW_FPS = 20
+
+
+class HarvestError(Exception):
+    pass
+
+
+# ------------------------------------------------------------------ the issue body
+
+def form_labels(fields: list[dict]) -> dict[str, str]:
+    """heading text -> field id, the current form's labels and the older form's"""
+    return {**LEGACY_LABELS, **{f['label']: f['id'] for f in fields}}
+
+
+def sections(body: str) -> dict[str, str]:
+    """### heading -> the text under it, _No response_ as empty"""
+    parts = HEADING.split(body or '')
+    out = {}
+    for i in range(1, len(parts) - 1, 2):
+        text = parts[i + 1].strip()
+        out[parts[i].strip()] = '' if text == '_No response_' else text
+    return out
+
+
+def parse_body(body: str, fields: list[dict]) -> dict | None:
+    """The form's fields by id, or None when the body is not a Game problem form"""
+    secs = sections(body)
+    kind_label = next(f['label'] for f in fields if f['id'] == 'kind')
+    if kind_label not in secs and LEGACY_MARK not in secs:
+        return None
+    labels = form_labels(fields)
+    out = {fid: '' for fid in set(labels.values())}
+    for heading, text in secs.items():
+        if heading in labels:
+            out[labels[heading]] = text
+    kinds = next(f['options'] for f in fields if f['id'] == 'kind')
+    out['kind'] = [k for k in kinds if k in out['kind']]
+    return out
+
+
+def game_of(f: dict) -> tuple[str, str]:
+    """(title ID, game version) from the game pick, else from the "not in the list" text"""
+    m = GAME_PICK.match(f.get('game', '').strip())
+    if m:
+        return m.group(3).upper(), m.group(2)
+    other = f.get('game_other', '')
+    t = TID.search(other)
+    rest = other.replace(t.group(1), ' ') if t else other
+    v = VERSION.search(rest)
+    return (t.group(1).upper() if t else ''), (v.group(1) if v else '')
+
+
+def app_version(release: str) -> str:
+    m = re.match(r'v?(\d+\.\d+\.\d+)', release.strip())
+    if m:
+        return m.group(1) + (' or older' if 'older' in release else '')
+    return 'test build' if 'test' in release.lower() else release.strip()
+
+
+def attachments(f: dict, body: str, comments: list[str]) -> list[tuple[str, str]]:
+    """(url, file name) of the run logs: any log-like file in the form's log field, and files named like a run log anywhere"""
+    seen, out = set(), []
+    for text, any_name in [(f.get('log', ''), True), (body, False), *((c, False) for c in comments)]:
+        for m in ATTACHMENT.finditer(text or ''):
+            url, name = m.group(0), urllib.parse.unquote(m.group(1))
+            ok = LOG_EXT.search(name) if any_name else RUN_LOG_NAME.match(name)
+            if ok and not NOT_RUN_LOG.search(name) and url not in seen:
+                seen.add(url)
+                out.append((url, name))
+    return out
+
+
+def pick_log(logs: list[tuple[str, str]], title_id: str) -> tuple[str, str] | None:
+    """The first log of the issue's own game (the title ID in its file name), else the first log: the game it ran is then read from the log"""
+    return next((x for x in logs if title_id and title_id in x[1].upper()), logs[0] if logs else None)
+
+
+# ------------------------------------------------------------------ the digest
+
+def digest_fields(d: dict) -> dict:
+    """What the site keeps of log_digest.py --json: no log lines"""
+    h = d.get('header') or {}
+    game = TID.search(h.get('game') or '')
+    if not game:
+        return {'failed': 'not a run log'}
+    drv = h.get('driver_kind') or ''
+    m = CUSTOM_DRIVER.match(drv)
+    fps = ((d.get('perf') or {}).get('fps_game') or {}).get('median')
+    v = d.get('verdict') or {}
+    return {
+        'title_id': game.group(1).upper(),
+        'game_build': int(b.group(1)) if (b := LOG_BUILD.search(h.get('game') or '')) else None,
+        'log_driver': m.group(1) if m else drv,
+        'log_app_version': (h.get('app_version') or '').split(' ')[0],
+        'verdict': v.get('label') or '',
+        'verdict_kind': v.get('kind') or '',
+        'error': (d.get('error') or {}).get('id') or '',
+        'fps_median': fps,
+        'stage': (d.get('stage') or {}).get('number'),
+    }
+
+
+def result_of(g: dict | None) -> str:
+    """upstream wiki/Device-Reports.md's words: Runs, Runs slow, Fails: <what>, Unclear; No log without a digest"""
+    if not g or g.get('failed'):
+        return 'No log'
+    if g['verdict_kind'] not in FINE:
+        return 'Fails: ' + ('game abort' if g['error'] == 'game-abort' else FAIL_WORDS.get(g['verdict_kind'], g['verdict']))
+    if (g.get('stage') or 0) < FRAME_LOOP:
+        return 'Unclear'
+    if g.get('fps_median') is not None and g['fps_median'] < SLOW_FPS:
+        return 'Runs slow'
+    return 'Runs'
+
+
+def fetch(req: urllib.request.Request, limit: int = -1):
+    """(body bytes, response headers), retried on network errors and 5xx; other HTTP errors are raised at once"""
+    for i in range(TRIES):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read(limit), r.headers
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == TRIES - 1:
+                raise
+        except (urllib.error.URLError, OSError):
+            if i == TRIES - 1:
+                raise
+        time.sleep(2 ** i)
+    raise AssertionError('unreachable')
+
+
+def run_digest(url: str, name: str) -> dict:
+    """Download one log to a temporary folder, digest it, delete it"""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / Path(name).name
+        try:
+            data, _ = fetch(urllib.request.Request(url, headers={'User-Agent': 'peanuts-compat'}), MAX_LOG + 1)
+        except urllib.error.HTTPError as e:
+            if e.code in GONE:
+                return {'failed': f'download: HTTP {e.code}'}
+            raise HarvestError(f'{url}: HTTP {e.code}') from e
+        except OSError as e:
+            raise HarvestError(f'{url}: {e}') from e
+        if len(data) > MAX_LOG:
+            return {'failed': 'larger than 64 MiB'}
+        path.write_bytes(data)
+        p = subprocess.run([sys.executable, str(DIGEST), '--json', str(path)], capture_output=True, timeout=600,
+                           env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1'})
+        if p.returncode:
+            return {'failed': f'digest exit {p.returncode}'}
+        return digest_fields(json.loads(p.stdout.decode('utf-8')))
+
+
+# ------------------------------------------------------------------ GitHub (the one place that knows the tracker)
+
+def gh_get(url: str, token: str | None):
+    """(json, next page url)"""
+    h = {'Accept': 'application/vnd.github+json', 'User-Agent': 'peanuts-compat', 'X-GitHub-Api-Version': '2022-11-28'}
+    if token:
+        h['Authorization'] = f'Bearer {token}'
+    try:
+        data, headers = fetch(urllib.request.Request(url, headers=h))
+    except OSError as e:
+        raise HarvestError(f'{url}: {e}') from e
+    nxt = re.search(r'<([^>]+)>;\s*rel="next"', headers.get('Link') or '')
+    return json.loads(data.decode('utf-8')), (nxt.group(1) if nxt else None)
+
+
+def fetch_issues(since: str | None, token: str | None):
+    q = {'state': 'all', 'per_page': 100, 'sort': 'updated', 'direction': 'asc'}
+    if since:
+        q['since'] = since
+    url: str | None = f'{API}/repos/{REPO}/issues?{urllib.parse.urlencode(q)}'
+    while url:
+        page, url = gh_get(url, token)
+        yield from (i for i in page if 'pull_request' not in i)
+
+
+def fetch_comments(number: int, token: str | None) -> list[str]:
+    out, url = [], f'{API}/repos/{REPO}/issues/{number}/comments?per_page=100'
+    while url:
+        page, url = gh_get(url, token)
+        out += [c.get('body') or '' for c in page]
+    return out
+
+
+# ------------------------------------------------------------------ the run
+
+def build_names(path: Path = GAMES_JSON) -> dict[tuple[str, int], str]:
+    """(title ID, build number) -> the version players see, from upstream's catalog"""
+    games = load(path, {'games': []})['games']
+    return {(g['title_id'], b['number']): b['display'] for g in games for b in g.get('builds', [])}
+
+
+def record(issue: dict, f: dict, logs: list, picked, g: dict | None, builds: dict | None = None) -> dict:
+    tid, gver = game_of(f)
+    r = {
+        'issue': issue['number'], 'url': issue['html_url'], 'state': issue['state'], 'labels': [lb['name'] for lb in issue.get('labels', [])],
+        'created': issue['created_at'], 'updated': issue['updated_at'], 'title': issue['title'],
+        'title_id': tid, 'game_version': gver, 'app_version': app_version(f.get('release', '')),
+        'device': f.get('device', ''), 'model': f.get('model', ''), 'chip': f.get('chip', ''), 'ram': f.get('ram', ''), 'android': f.get('android', ''),
+        'driver': f.get('driver', ''), 'driver_version': f.get('driver_version', ''), 'kind': f.get('kind', []),
+        'logs': len(logs), 'title_from_log': False,
+        'log_driver': '', 'log_app_version': '', 'verdict': '', 'error': '', 'fps_median': None,
+        'result': result_of(g),
+    }
+    if g and not g.get('failed'):
+        r.update({k: g[k] for k in ('title_id', 'log_driver', 'log_app_version', 'verdict', 'error', 'fps_median')})
+        r['title_from_log'] = g['title_id'] != tid
+        if r['title_from_log']:
+            n = g.get('game_build')
+            r['game_version'] = (builds or {}).get((g['title_id'], n)) or (f'v{n}' if n is not None else '')
+    return r
+
+
+def load(path: Path, default):
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else default
+
+
+def check_recent(seen: dict) -> None:
+    """A renamed form label shows as no Game problem form among the newest issues: stop before publishing wrong rows"""
+    newest = sorted(seen, key=int)[-RECENT:]
+    if len(newest) == RECENT and not any(seen[n]['form'] for n in newest):
+        raise HarvestError(f'none of the newest {RECENT} issues parse as a Game problem form: did the form change upstream?')
+
+
+def harvest(token: str | None, data: Path = DATA, fetch=fetch_issues, comments=fetch_comments, digest=run_digest, jobs: int = 8) -> dict:
+    fields = parse_form()
+    builds = build_names()
+    cache = load(data / 'cache.json', {'since': None, 'issues': {}, 'logs': {}})
+    reports = {r['issue']: r for r in load(data / 'reports.json', {'records': []})['records']}
+    todo, fetched = [], 0
+    for issue in fetch(cache['since'], token):
+        fetched += 1
+        n = str(issue['number'])
+        if cache['since'] is None or issue['updated_at'] > cache['since']:
+            cache['since'] = issue['updated_at']
+        if cache['issues'].get(n, {}).get('updated') == issue['updated_at']:
+            continue
+        f = parse_body(issue.get('body') or '', fields)
+        cache['issues'][n] = {'updated': issue['updated_at'], 'form': f is not None}
+        if f is None:
+            reports.pop(issue['number'], None)
+            continue
+        logs = attachments(f, issue.get('body') or '', comments(issue['number'], token) if issue.get('comments') else [])
+        todo.append((issue, f, logs, pick_log(logs, game_of(f)[0])))
+    want = {p[0]: p[1] for *_, p in todo if p and p[0] not in cache['logs']}
+    with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
+        for url, g in zip(want, ex.map(lambda u: digest(u, want[u]), want)):
+            cache['logs'][url] = g
+    for issue, f, logs, p in todo:
+        reports[issue['number']] = record(issue, f, logs, p, cache['logs'].get(p[0]) if p else None, builds)
+    check_recent(cache['issues'])
+    commit = COMMIT_FILE.read_text(encoding='utf-8').strip() if COMMIT_FILE.exists() else ''
+    out = {'generated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'upstream_commit': commit,
+           'records': [reports[k] for k in sorted(reports)]}
+    data.mkdir(parents=True, exist_ok=True)
+    (data / 'reports.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (data / 'cache.json').write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    return {'fetched': fetched, 'changed': len(todo), 'digested': len(want), 'records': len(out['records'])}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument('--data', type=Path, default=DATA)
+    ap.add_argument('--jobs', type=int, default=8, help='logs digested at once')
+    a = ap.parse_args(argv)
+    try:
+        stats = harvest(os.environ.get('GITHUB_TOKEN'), a.data, jobs=a.jobs)
+    except HarvestError as e:
+        print(f'harvest: {e}', file=sys.stderr)
+        return 1
+    print('harvest: ' + ', '.join(f'{k} {v}' for k, v in stats.items()))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
