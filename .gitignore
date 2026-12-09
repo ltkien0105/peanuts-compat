@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+__pycache__/
+.pytest_cache/
+.venv/
+test-results/
+playwright-report/
+public/digest/
+# never commit game data or raw logs
+*.log
+*.zip
+*.nup
+*.keys

@@ -1,0 +1,18 @@
+---
+import { langPaths, t, href, otherLang, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t(lang, 'site.title')}</title>
+  </head>
+  <body>
+    <h1>{t(lang, 'site.title')}</h1>
+    <p>{t(lang, 'site.tagline')}</p>
+    <a href={href(otherLang(lang))}>{t(lang, 'lang.switch')}</a>
+  </body>
+</html>
