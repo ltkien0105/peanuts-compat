@@ -13,6 +13,7 @@ const data = {
   reports: reports.map((r) => ({ issue: r.issue, url: r.url, state: r.state, title: r.title, title_id: r.title_id, error: r.error,
                                  cls: resultClass(r), result: r.result })),
   form: Object.fromEntries(form.filter((f) => PREFILL.includes(f.id)).map((f) => [f.id, f.options])),
+  labels: Object.fromEntries(form.filter((f) => PREFILL.includes(f.id)).map((f) => [f.id, f.label])),
   games: Object.fromEntries(games.map((g) => [g.title_id, { name: g.name, builds: Object.fromEntries(g.builds.map((b) => [b.number, b.display])) }])),
   base: import.meta.env.BASE_URL.replace(/\/?$/, '/'),
 };

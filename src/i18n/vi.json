@@ -92,7 +92,7 @@
   "doctor.known.intro": "Các báo cáo cùng game có cùng mã lỗi hoặc cùng loại kết quả, issue đang mở xếp trước.",
   "doctor.known.none": "Chưa có báo cáo nào của game này khớp.",
   "doctor.report": "Báo lỗi này",
-  "doctor.report.intro": "Liên kết mở biểu mẫu Game problem của dự án, các trường mà log cho biết đã được chọn sẵn. Hãy kiểm tra từng trường, mô tả chuyện gì đã xảy ra và tự đính kèm tệp log: liên kết không mang theo tệp được.",
+  "doctor.report.intro": "Liên kết mở biểu mẫu Game problem của dự án với tiêu đề, Model và Driver name đã điền từ log. GitHub không cho liên kết chọn sẵn dropdown, nên các giá trị cần chọn được ghi trong ô \"Anything else\": hãy chọn chúng ở các dropdown, mô tả chuyện gì đã xảy ra và tự đính kèm tệp log.",
   "doctor.report.link": "Mở biểu mẫu trên GitHub",
   "reason.GPU driver lost": "driver GPU mất kết nối",
   "reason.crash": "crash",

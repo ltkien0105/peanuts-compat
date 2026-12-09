@@ -48,6 +48,7 @@ interface Out { text: string; text_rc: number; text_err: string; json_rc: number
 interface Data {
   reports: { issue: number; url: string; state: string; title: string; title_id: string; error: string; cls: string; result: string }[];
   form: Record<string, string[]>;
+  labels: Record<string, string>;
   games: Record<string, { name: string; builds: Record<string, string> }>;
   base: string;
 }
@@ -87,10 +88,11 @@ async function boot(data: Data, status: (s: string) => void, S: Record<string, s
 
 // ---------------------------------------------------------------- the pre-filled issue link
 
-/** The form's option for a value, or undefined: GitHub ignores a value that is not one of the options, so none is sent. */
+/** The form's option for a value, or undefined when none fits. */
 const option = (data: Data, id: string, test: (o: string) => boolean) => data.form[id]?.find(test);
 
-export function prefill(data: Data, f: Fields, h: Record<string, string>): Record<string, string> {
+/** The form's dropdown options the log points to, by field id: GitHub cannot pick a dropdown from a URL, so these are written out for the reporter. */
+export function picks(data: Data, f: Fields, h: Record<string, string>): Record<string, string> {
   const q: Record<string, string> = {};
   const set = (id: string, v: string | undefined) => { if (v) q[id] = v; };
   const tid = f.title_id ?? '';
@@ -122,6 +124,26 @@ export function prefill(data: Data, f: Fields, h: Record<string, string>): Recor
   else if (/radv/.test(drv)) driver = 'RADV';
   else if (kind.startsWith('custom')) driver = 'Another custom driver';
   set('driver', driver ? option(data, 'driver', (o) => o.startsWith(driver!)) : undefined);
+  return q;
+}
+
+/**
+ * Query parameters for the Game problem form. GitHub fills only text fields from a URL (title, input and textarea ids),
+ * so the title, Model and Driver name are filled, and the dropdown picks go into "Anything else" for the reporter to choose.
+ */
+export function prefill(data: Data, f: Fields, h: Record<string, string>, result: string): Record<string, string> {
+  const q: Record<string, string> = {};
+  const tid = f.title_id ?? '';
+  const game = data.games[tid];
+  const display = f.game_build != null ? game?.builds[String(f.game_build)] : undefined;
+  const name = game ? `${game.name}${display ? ` ${display}` : ''}` : h.game ?? '';
+  if (name) q.title = `${name}: ${result}`;
+  const model = (h.device ?? '').split(',')[0].trim();
+  if (model) q.model = model;
+  if (f.log_driver && f.log_driver !== 'system') q.driver_version = f.log_driver;
+  const p = picks(data, f, h);
+  const lines = Object.entries(p).map(([id, v]) => `- ${data.labels[id] ?? id}: ${v}`);
+  if (lines.length) q.extra = ['From the log (unofficial Log Doctor); the dropdowns above to pick:', ...lines].join('\n');
   return q;
 }
 
@@ -192,7 +214,7 @@ export function start(): void {
       return li;
     }) : [Object.assign(document.createElement('li'), { textContent: S['doctor.known.none'] })]));
 
-    const q = new URLSearchParams({ template: '1_game_problem.yml', ...prefill(data, f, h) });
+    const q = new URLSearchParams({ template: '1_game_problem.yml', ...prefill(data, f, h, result) });
     $<HTMLAnchorElement>('[data-report]', out).href = `${ISSUE_FORM}?${q}`;
     out.hidden = false;
   }

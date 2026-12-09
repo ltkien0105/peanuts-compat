@@ -92,7 +92,7 @@
   "doctor.known.intro": "Reports of the same game with the same error code or the same kind of result, open ones first.",
   "doctor.known.none": "No report of this game matches yet.",
   "doctor.report": "Report this problem",
-  "doctor.report.intro": "This opens the project's Game problem form with the fields the log gives already picked. Check each one, describe what happened, and attach the log file yourself: a link cannot carry a file.",
+  "doctor.report.intro": "This opens the project's Game problem form with the title, Model and Driver name filled from the log. GitHub cannot pick a dropdown from a link, so the values to pick are written in \"Anything else\": choose them in the dropdowns, describe what happened, and attach the log file yourself.",
   "doctor.report.link": "Open the form on GitHub",
   "reason.GPU driver lost": "GPU driver lost",
   "reason.crash": "crash",

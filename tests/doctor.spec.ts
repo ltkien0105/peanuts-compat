@@ -37,10 +37,14 @@ test('digest in the browser equals the command line, with no request', async ({ 
   await expect(page.locator('[data-f="game"]')).toHaveText('Fire Emblem: Three Houses 1.2.0 (010055D009F78000)');
   const link = new URL((await page.locator('[data-report]').getAttribute('href'))!);
   expect(link.searchParams.get('template')).toBe('1_game_problem.yml');
-  expect(link.searchParams.get('game')).toBe('Fire Emblem: Three Houses 1.2.0 (010055D009F78000)');
-  expect(link.searchParams.get('android')).toBe('Android 13');
-  expect(link.searchParams.get('driver')).toBe('System driver');
-  expect(link.searchParams.get('device')).toBe('AYN Thor');
+  // GitHub fills only text fields from a URL: the title and Model, with the dropdown picks written into "Anything else"
+  expect(link.searchParams.get('title')).toMatch(/^Fire Emblem: Three Houses 1\.2\.0: /);
+  expect(link.searchParams.get('model')).toBe('AYN Thor');
+  const extra = link.searchParams.get('extra') ?? '';
+  expect(extra).toContain('Game and version: Fire Emblem: Three Houses 1.2.0 (010055D009F78000)');
+  expect(extra).toContain('Android version: Android 13');
+  expect(extra).toContain('System driver');
+  expect(link.searchParams.get('game')).toBeNull();
 });
 
 test('the Vietnamese page loads the doctor too', async ({ page }) => {
