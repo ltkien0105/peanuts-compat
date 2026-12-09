@@ -132,7 +132,7 @@ class Fake:
 
     def fetch(self, since, token):
         self.since.append(since)
-        return [i for i in self.issues if since is None or i['updated_at'] >= since]
+        return list(self.issues)   # the fake ignores since; the cache's updated check skips unchanged issues
 
     def comments(self, n, token):
         return []
@@ -142,8 +142,8 @@ class Fake:
         return hv.digest_fields(digest_json())
 
 
-def run(tmp_path, fake):
-    return hv.harvest(None, tmp_path, fetch=fake.fetch, comments=fake.comments, digest=fake.digest, jobs=2)
+def run(tmp_path, fake, version='v1'):
+    return hv.harvest(None, tmp_path, fetch=fake.fetch, comments=fake.comments, digest=fake.digest, jobs=2, version=version)
 
 
 def test_run_writes_records_and_is_incremental(tmp_path):
@@ -158,7 +158,8 @@ def test_run_writes_records_and_is_incremental(tmp_path):
     assert {f['id'] for f in json.loads((tmp_path / 'form.json').read_text(encoding='utf-8'))} >= set(issue_form.REQUIRED)
     # nothing changed: nothing parsed or digested again
     stats = run(tmp_path, fake)
-    assert stats['changed'] == 0 and stats['digested'] == 0 and fake.since[-1] == '2026-12-01T00:00:00Z'
+    assert stats['changed'] == 0 and stats['digested'] == 0 and fake.since[-1] is not None
+    assert json.loads((tmp_path / 'reports.json').read_text(encoding='utf-8'))['generated'] == rep['generated']   # nothing changed, nothing to commit
     # an update re-reads the issue but not its already digested log
     fake.issues[0] = issue(1, body('issue_current.md'), updated='2026-12-02T00:00:00Z', state='closed')
     stats = run(tmp_path, fake)
@@ -180,3 +181,47 @@ def test_a_changed_form_stops_the_run(tmp_path):
     with pytest.raises(hv.HarvestError, match='form'):
         run(tmp_path, fake)
     assert not (tmp_path / 'reports.json').exists()
+
+
+def test_new_digest_rules_read_everything_again(tmp_path):
+    fake = Fake([issue(1, body('issue_current.md'))])
+    run(tmp_path, fake)
+    stats = run(tmp_path, fake, version='v2')
+    assert stats['changed'] == 1 and stats['digested'] == 1 and fake.since[-1] is None
+
+
+def test_a_digest_that_times_out_or_prints_junk_is_a_failed_digest(monkeypatch, tmp_path):
+    class R:
+        def __init__(self, data):
+            self.data = data
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+        def read(self, n=-1):
+            return self.data
+        headers = {}
+    monkeypatch.setattr(hv.urllib.request, 'urlopen', lambda req, timeout=0: R(b'log'))
+    def timeout(*a, **k):
+        raise hv.subprocess.TimeoutExpired('x', 1)
+    monkeypatch.setattr(hv.subprocess, 'run', timeout)
+    assert hv.run_digest('https://x/a.log', 'a.log') == {'failed': 'digest timed out'}
+    monkeypatch.setattr(hv.subprocess, 'run', lambda *a, **k: type('P', (), {'returncode': 0, 'stdout': b'not json'})())
+    assert hv.run_digest('https://x/a.log', 'a.log')['failed'].startswith('digest output')
+
+
+def test_a_network_failure_keeps_finished_logs_and_rereads_the_issues(tmp_path):
+    a = body('issue_current.md')
+    b = a.replace('files/111/', 'files/999/')
+    fake = Fake([issue(1, a), issue(2, b)])
+    run(tmp_path, Fake([issue(9, body('issue_other_game.md'))]))      # an earlier good run
+    calls = []
+    def digest(url, name):
+        calls.append(url)
+        if '999' in url:
+            raise hv.HarvestError('HTTP 502')
+        return hv.digest_fields(digest_json())
+    with pytest.raises(hv.HarvestError):
+        hv.harvest(None, tmp_path, fetch=fake.fetch, comments=fake.comments, digest=digest, jobs=1, version='v1')
+    cache = json.loads((tmp_path / 'cache.json').read_text(encoding='utf-8'))
+    assert any('111' in u for u in cache['logs']) and '1' not in cache['issues']

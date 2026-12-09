@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
@@ -17,6 +18,28 @@ BUG_REPORT = ROOT / 'upstream/scripts/bug_report.py'
 FORBIDDEN = {'.log', '.zip', '.nup', '.keys', '.nsp', '.xci', '.nca', '.nso'}
 TEXT = {'.html', '.json', '.js', '.mjs', '.css', '.txt', '.md', '.py', '.tsv', '.yml', '.xml', '.svg'}
 LOG_LINE = re.compile(r'^\s*\[(?:nxlaunch|dm)\] ', re.M)
+
+
+def strings(obj):
+    """Every string inside a JSON value"""
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            yield k
+            yield from strings(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from strings(v)
+
+
+def log_line_in(p: Path, text: str) -> bool:
+    if p.suffix.lower() == '.json':
+        try:
+            return any(LOG_LINE.search(s) for s in strings(json.loads(text)))
+        except ValueError:
+            pass
+    return bool(LOG_LINE.search(text))
 
 
 def key_patterns(path: Path = BUG_REPORT) -> list[re.Pattern]:
@@ -42,8 +65,8 @@ def problems(folder: Path, keys: list[re.Pattern], log_lines: bool) -> list[str]
         for rx in keys:
             if m := rx.search(text):
                 out.append(f'{rel}: key-like text at offset {m.start()}')
-        if log_lines and (m := LOG_LINE.search(text)):
-            out.append(f'{rel}: a run log line at offset {m.start()}')
+        if log_lines and log_line_in(p, text):
+            out.append(f'{rel}: a run log line')
     return out
 
 

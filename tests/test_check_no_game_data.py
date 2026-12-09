@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -30,6 +31,14 @@ def test_forbidden_files_and_key_lines_fail(tmp_path):
 def test_log_lines_only_in_data(tmp_path):
     data = tree(tmp_path / 'data', {'reports.json': '{"x": 1}\n[dm] [vk] fps: 60\n'})
     assert ck.problems(data, KEYS, log_lines=True) and not ck.problems(data, KEYS, log_lines=False)
+
+
+def test_a_log_line_inside_a_json_value_is_found(tmp_path):
+    rec = {'records': [{'issue': 1, 'model': '[nxlaunch] device AYN Thor, Android 13'}]}
+    data = tree(tmp_path / 'data', {'reports.json': json.dumps(rec, indent=1)})
+    assert ck.problems(data, KEYS, log_lines=True)
+    clean = tree(tmp_path / 'd2', {'reports.json': json.dumps({'records': [{'model': 'AYN Thor'}]}, indent=1)})
+    assert not ck.problems(clean, KEYS, log_lines=True)
 
 
 def test_main_fails_on_a_missing_folder(tmp_path):

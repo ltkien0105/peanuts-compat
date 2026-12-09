@@ -6,6 +6,9 @@
 import { classOf, reasonOf } from '../lib/result';
 
 const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
+// pyodide.js is checked against this hash: a changed file on the CDN does not run (it would see the dropped log)
+const PYODIDE_SRI = 'sha384-0Tw0jFeRF+UzB1HbzjzDi5ZNMyMclQPHmYkEquv9V+lAj/rZBHxu1c35Uq28kDPo';
+const MAX_LOG = 64 << 20;   // what the harvester reads at most, as upstream does
 const ISSUE_FORM = 'https://github.com/igawa6/peanuts-native/issues/new';
 const ROOT = '/digest';
 
@@ -22,6 +25,8 @@ def _main(args):
             rc = log_digest.main(args)
         except SystemExit as x:
             rc = x.code
+        except Exception as x:
+            rc, e = 2, io.StringIO(f'{type(x).__name__}: {x}')
     return o.getvalue(), rc, e.getvalue().strip()
 
 def site_digest(path):
@@ -59,7 +64,7 @@ const fill = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g
 function loadScript(src: string): Promise<void> {
   return new Promise((ok, fail) => {
     const s = document.createElement('script');
-    s.src = src; s.onload = () => ok(); s.onerror = () => fail(new Error(`cannot load ${src}`));
+    s.src = src; s.integrity = PYODIDE_SRI; s.crossOrigin = 'anonymous'; s.onload = () => ok(); s.onerror = () => fail(new Error(`cannot load ${src}`));
     document.head.append(s);
   });
 }
@@ -133,8 +138,15 @@ export function start(): void {
   const ready = boot(data, status, S);
   ready.then(() => status(S['doctor.status.ready']), (e) => status(fill(S['doctor.status.failed'], { error: String(e?.message ?? e) })));
 
+  const fail = (msg: string) => { out.hidden = true; errorEl.hidden = false; errorEl.textContent = msg; status(S['doctor.status.ready']); };
+
   async function handle(file: File) {
+    try { await read(file); } catch (e) { fail(fill(S['doctor.cannot'], { error: String((e as Error)?.message ?? e) })); }
+  }
+
+  async function read(file: File) {
     errorEl.hidden = true;
+    if (file.size > MAX_LOG) { fail(S['doctor.cannot.too_big']); return; }
     const py = await ready;
     status(fill(S['doctor.status.reading'], { name: file.name }));
     const name = file.name.replace(/[^\w.-]/g, '_') || 'log';
@@ -144,11 +156,7 @@ export function start(): void {
     let o: Out;
     try { o = JSON.parse(py.globals.get('site_digest')(path)); } finally { py.FS.unlink(path); }
     status(S['doctor.status.ready']);
-    if (o.text_rc !== 0) {
-      out.hidden = true; errorEl.hidden = false;
-      errorEl.textContent = fill(S['doctor.cannot'], { error: o.text_err || o.json_err || String(o.text_rc) });
-      return;
-    }
+    if (o.text_rc !== 0) { fail(fill(S['doctor.cannot'], { error: o.text_err || o.json_err || String(o.text_rc) })); return; }
     show(o);
   }
 
@@ -158,10 +166,12 @@ export function start(): void {
     const tid = f.title_id ?? '';
     const game = data.games[tid];
     const display = f.game_build != null ? game?.builds[String(f.game_build)] : undefined;
-    const result = o.result ?? 'No log';
+    // a log the digest read but could not place (no game line) shows as Unclear, not as "No log"
+    const result = o.result && o.result !== 'No log' ? o.result : 'Unclear';
+    const why = (r: string) => (reasonOf(r) ? `: ${S[`reason.${reasonOf(r)}`] ?? reasonOf(r)}` : '');
     const set = (k: string, v: string) => { $<HTMLElement>(`[data-f="${k}"]`, out).textContent = v || '–'; };
     set('game', game ? `${game.name} ${display ?? `v${f.game_build ?? '?'}`} (${tid})` : h.game ?? tid);
-    set('result', S[`result.${classOf(result)}`] + (reasonOf(result) ? `: ${reasonOf(result)}` : ''));
+    set('result', S[`result.${classOf(result)}`] + why(result));
     set('verdict', f.verdict ?? '');
     set('error', f.error ?? '');
     set('fps', f.fps_median != null ? String(f.fps_median) : '');
@@ -178,7 +188,7 @@ export function start(): void {
     ul.replaceChildren(...(known.length ? known.map((r) => {
       const li = document.createElement('li');
       const a = Object.assign(document.createElement('a'), { href: r.url, textContent: `#${r.issue} ${r.title}` });
-      li.append(a, ` (${S[`state.${r.state}`]}; ${S[`result.${r.cls}`]}${reasonOf(r.result) ? `: ${reasonOf(r.result)}` : ''}${r.error ? `; ${r.error}` : ''})`);
+      li.append(a, ` (${S[`state.${r.state}`]}; ${S[`result.${r.cls}`]}${why(r.result)}${r.error ? `; ${r.error}` : ''})`);
       return li;
     }) : [Object.assign(document.createElement('li'), { textContent: S['doctor.known.none'] })]));
 

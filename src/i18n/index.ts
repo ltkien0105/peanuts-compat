@@ -24,6 +24,11 @@ export function t(lang: Lang, key: Key, vars: Record<string, string | number> = 
   return DICTS[lang][key].replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
 }
 
+/** A digest failure reason in the page's language; a reason the site has no words for stays as the digest wrote it. */
+export function reason(lang: Lang, words: string): string {
+  return DICTS[lang][`reason.${words}`] ?? words;
+}
+
 /** getStaticPaths entries for both languages: en at the site root, vi under /vi/. */
 export function langPaths() {
   return LOCALES.map((lang) => ({ params: { lang: lang === 'en' ? undefined : lang }, props: { lang } }));

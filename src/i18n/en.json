@@ -48,7 +48,7 @@
   "filter.driver": "Driver kind",
   "filter.app": "App version",
   "filter.result": "Result",
-  "filter.state": "Issue",
+  "filter.state": "Status",
   "filter.count": "{shown} of {total} reports",
   "filter.reset": "Clear filters",
   "state.open": "open",
@@ -93,5 +93,15 @@
   "doctor.known.none": "No report of this game matches yet.",
   "doctor.report": "Report this problem",
   "doctor.report.intro": "This opens the project's Game problem form with the fields the log gives already picked. Check each one, describe what happened, and attach the log file yourself: a link cannot carry a file.",
-  "doctor.report.link": "Open the form on GitHub"
+  "doctor.report.link": "Open the form on GitHub",
+  "reason.GPU driver lost": "GPU driver lost",
+  "reason.crash": "crash",
+  "reason.crash (the app)": "crash (the app)",
+  "reason.out of memory": "out of memory",
+  "reason.killed by Android": "killed by Android",
+  "reason.hang": "hang",
+  "reason.not responding": "not responding",
+  "reason.host error": "host error",
+  "reason.game abort": "game abort",
+  "doctor.cannot.too_big": "This file is larger than 64 MiB, the most the digest reads."
 }

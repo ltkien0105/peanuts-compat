@@ -41,7 +41,7 @@ It lives in the public repository `ltkien0105/peanuts-compat`, is built with Ast
 | 2 | [Issue harvester](./phase-02-issue-harvester.md) | Completed | 1d |
 | 3 | [Compatibility pages](./phase-03-compatibility-pages.md) | Completed | 1d |
 | 4 | [Log Doctor](./phase-04-log-doctor.md) | Completed | 1d |
-| 5 | [CI and deploy](./phase-05-ci-and-deploy.md) | In progress | 4h |
+| 5 | [CI and deploy](./phase-05-ci-and-deploy.md) | Completed | 4h |
 
 Phase 2 needs 1; phases 3 and 4 need 2's data file (4 also needs 1's vendored digest); 5 needs all.
 Five phases because the data pipeline, two pages and the deploy have separate tests and can ship one by one.
@@ -77,9 +77,9 @@ Propagated: phase 1 (repo name, Astro scaffold, i18n), phase 3 (Astro pages, two
 
 ## Success Criteria
 
-- [ ] All acceptance items above shown on the deployed site.
+- [x] All acceptance items above shown on the deployed site (pre-filled form link not yet opened in a signed-in browser).
 - [ ] `pytest` green in CI; the daily workflow ran twice in a row without a hand step.
-- [ ] Every page exists in English and Vietnamese, with a language switch.
-- [ ] A search of the built site and repo finds no `.log`, `.zip`, `.nup` or key-like text.
+- [x] Every page exists in English and Vietnamese, with a language switch.
+- [x] A search of the built site and repo finds no `.log`, `.zip`, `.nup` or key-like text (`tools/check_no_game_data.py` in CI, `git ls-files`).
 
 <!-- slug: peanuts-compat-site -->

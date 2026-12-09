@@ -1,6 +1,6 @@
 ---
-import { t, href, type Lang, type Key } from '../i18n';
-import { resultClass, failReason, driverKind, driverName, gameName, distinct, type Report } from '../lib/data';
+import { t, href, reason, type Lang, type Key } from '../i18n';
+import { resultClass, failReason, driverKind, driverName, gameName, gameById, distinct, type Report } from '../lib/data';
 
 interface Props { lang: Lang; rows: Report[]; filters?: boolean; showGame?: boolean }
 const { lang, rows, filters = true, showGame = false } = Astro.props;
@@ -52,7 +52,7 @@ const filterDefs: { key: string; label: Key; values: string[]; name: (v: string)
           <tr data-device={r.device} data-chip={r.chip} data-driver={driverKind(r)} data-app={appOf(r)} data-result={resultClass(r)} data-state={r.state}>
             <td><a href={r.url}>#{r.issue}</a> <span class={`state ${r.state}`}>{t(lang, `state.${r.state}` as Key)}</span></td>
             {showGame && (
-              <td><a href={href(lang, `games/${r.title_id}/`)}>{gameName(r.title_id)}</a> <span class="muted">{r.game_version}</span></td>
+              <td>{gameById.has(r.title_id) ? <a href={href(lang, `games/${r.title_id}/`)}>{gameName(r.title_id)}</a> : gameName(r.title_id)} <span class="muted">{r.game_version}</span></td>
             )}
             <td>{r.model || r.device}{r.model && r.device && <span class="muted"> · {r.device}</span>}</td>
             <td>{r.chip}</td>
@@ -62,7 +62,7 @@ const filterDefs: { key: string; label: Key; values: string[]; name: (v: string)
             {!showGame && (
               <td>{r.game_version}{r.title_from_log && <span class="muted" title={t(lang, 'game.from_log')}> *</span>}</td>
             )}
-            <td><span class={`result ${resultClass(r)}`} title={[r.verdict, r.error].filter(Boolean).join(' · ')}>{t(lang, `result.${resultClass(r)}` as Key)}{failReason(r) && `: ${failReason(r)}`}</span></td>
+            <td><span class={`result ${resultClass(r)}`} title={[r.verdict, r.error].filter(Boolean).join(' · ')}>{t(lang, `result.${resultClass(r)}` as Key)}{failReason(r) && `: ${reason(lang, failReason(r))}`}</span></td>
             <td class="num">{r.fps_median ?? ''}</td>
           </tr>
         ))}

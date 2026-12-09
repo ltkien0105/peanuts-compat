@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -34,7 +35,11 @@ DATA = ROOT / 'data'
 MAX_LOG = 64 << 20          # upstream's cap for a log file
 RECENT = 40                 # the newest issues that must hold at least one Game problem form
 TRIES = 4                   # attempts for a request that fails on the network or with a 5xx
-GONE = (403, 404, 410)      # an attachment that is gone stays gone: cached as a failed digest
+GONE = (404, 410)           # an attachment that is gone stays gone: cached as a failed digest
+OVERLAP = datetime.timedelta(minutes=5)   # the next run starts this long before this one did: an issue updated mid-run is not skipped
+# A change to any of these re-reads every issue and log: the digest's rules, or how this script turns a digest into a result
+DIGEST_INPUTS = [DIGEST, *sorted((ROOT / 'upstream/dm/tools').glob('*.tsv')), ROOT / 'upstream/docs/agents/symptoms.md',
+                 ROOT / 'upstream/scripts/bug_report.py', Path(__file__).resolve()]
 
 # The form before its current layout (issues up to late November 2026): heading -> field id
 LEGACY_LABELS = {
@@ -210,11 +215,16 @@ def run_digest(url: str, name: str) -> dict:
         if len(data) > MAX_LOG:
             return {'failed': 'larger than 64 MiB'}
         path.write_bytes(data)
-        p = subprocess.run([sys.executable, str(DIGEST), '--json', str(path)], capture_output=True, timeout=600,
-                           env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1'})
-        if p.returncode:
-            return {'failed': f'digest exit {p.returncode}'}
-        return digest_fields(json.loads(p.stdout.decode('utf-8')))
+        try:
+            p = subprocess.run([sys.executable, str(DIGEST), '--json', str(path)], capture_output=True, timeout=600,
+                               env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1'})
+            if p.returncode:
+                return {'failed': f'digest exit {p.returncode}'}
+            return digest_fields(json.loads(p.stdout.decode('utf-8')))
+        except subprocess.TimeoutExpired:
+            return {'failed': 'digest timed out'}
+        except ValueError as e:          # not JSON, or not UTF-8
+            return {'failed': f'digest output: {type(e).__name__}'}
 
 
 # ------------------------------------------------------------------ GitHub (the one place that knows the tracker)
@@ -294,17 +304,33 @@ def check_recent(seen: dict) -> None:
         raise HarvestError(f'none of the newest {RECENT} issues parse as a Game problem form: did the form change upstream?')
 
 
-def harvest(token: str | None, data: Path = DATA, fetch=fetch_issues, comments=fetch_comments, digest=run_digest, jobs: int = 8) -> dict:
+def digest_version(paths: list[Path] | None = None) -> str:
+    h = hashlib.sha256()
+    for p in paths if paths is not None else DIGEST_INPUTS:
+        h.update(p.read_bytes() if p.exists() else b'-')
+    return h.hexdigest()[:16]
+
+
+def stamp(t: datetime.datetime) -> str:
+    return t.strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def harvest(token: str | None, data: Path = DATA, fetch=fetch_issues, comments=fetch_comments, digest=run_digest, jobs: int = 8,
+            version: str | None = None) -> dict:
+    started = datetime.datetime.now(datetime.timezone.utc)
     fields = parse_form()
     builds = build_names()
-    cache = load(data / 'cache.json', {'since': None, 'issues': {}, 'logs': {}})
-    reports = {r['issue']: r for r in load(data / 'reports.json', {'records': []})['records']}
+    version = version or digest_version()
+    cache = load(data / 'cache.json', {})
+    old = load(data / 'reports.json', {'records': []})
+    if cache.get('version') != version:
+        # new digest rules or result code: every issue and log is read again, and issues gone upstream drop out
+        cache, old = {'version': version, 'since': None, 'issues': {}, 'logs': {}}, {'records': []}
+    reports = {r['issue']: r for r in old['records']}
     todo, fetched = [], 0
     for issue in fetch(cache['since'], token):
         fetched += 1
         n = str(issue['number'])
-        if cache['since'] is None or issue['updated_at'] > cache['since']:
-            cache['since'] = issue['updated_at']
         if cache['issues'].get(n, {}).get('updated') == issue['updated_at']:
             continue
         f = parse_body(issue.get('body') or '', fields)
@@ -316,14 +342,28 @@ def harvest(token: str | None, data: Path = DATA, fetch=fetch_issues, comments=f
         todo.append((issue, f, logs, pick_log(logs, game_of(f)[0])))
     want = {p[0]: p[1] for *_, p in todo if p and p[0] not in cache['logs']}
     with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
-        for url, g in zip(want, ex.map(lambda u: digest(u, want[u]), want)):
-            cache['logs'][url] = g
+        futures = {ex.submit(digest, u, want[u]): u for u in want}
+        try:
+            for fu in concurrent.futures.as_completed(futures):
+                cache['logs'][futures[fu]] = fu.result()
+        except HarvestError:
+            # keep the logs read so far, but not the issues or since: the next run reads those issues again
+            ex.shutdown(cancel_futures=True)
+            saved = load(data / 'cache.json', {}) if (data / 'cache.json').exists() else {}
+            if saved.get('version') == version:
+                saved['logs'] = {**saved.get('logs', {}), **cache['logs']}
+                data.mkdir(parents=True, exist_ok=True)
+                write_json(data / 'cache.json', saved, sort_keys=True)
+            raise
     for issue, f, logs, p in todo:
         reports[issue['number']] = record(issue, f, logs, p, cache['logs'].get(p[0]) if p else None, builds)
     check_recent(cache['issues'])
+    cache['since'] = stamp(started - OVERLAP)
     commit = COMMIT_FILE.read_text(encoding='utf-8').strip() if COMMIT_FILE.exists() else ''
-    out = {'generated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'upstream_commit': commit,
-           'records': [reports[k] for k in sorted(reports)]}
+    records = [reports[k] for k in sorted(reports)]
+    same = records == old['records'] and commit == old.get('upstream_commit')
+    # "generated" is when the data last changed, so a run that changed nothing commits nothing
+    out = {'generated': old['generated'] if same and old.get('generated') else stamp(started), 'upstream_commit': commit, 'records': records}
     data.mkdir(parents=True, exist_ok=True)
     write_json(data / 'reports.json', out)
     write_json(data / 'cache.json', cache, sort_keys=True)

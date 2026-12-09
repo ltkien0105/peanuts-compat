@@ -48,7 +48,7 @@
   "filter.driver": "Loại driver",
   "filter.app": "Phiên bản ứng dụng",
   "filter.result": "Kết quả",
-  "filter.state": "Issue",
+  "filter.state": "Trạng thái",
   "filter.count": "{shown} trên {total} báo cáo",
   "filter.reset": "Xoá bộ lọc",
   "state.open": "đang mở",
@@ -93,5 +93,15 @@
   "doctor.known.none": "Chưa có báo cáo nào của game này khớp.",
   "doctor.report": "Báo lỗi này",
   "doctor.report.intro": "Liên kết mở biểu mẫu Game problem của dự án, các trường mà log cho biết đã được chọn sẵn. Hãy kiểm tra từng trường, mô tả chuyện gì đã xảy ra và tự đính kèm tệp log: liên kết không mang theo tệp được.",
-  "doctor.report.link": "Mở biểu mẫu trên GitHub"
+  "doctor.report.link": "Mở biểu mẫu trên GitHub",
+  "reason.GPU driver lost": "driver GPU mất kết nối",
+  "reason.crash": "crash",
+  "reason.crash (the app)": "ứng dụng crash",
+  "reason.out of memory": "hết bộ nhớ",
+  "reason.killed by Android": "Android tắt game",
+  "reason.hang": "treo",
+  "reason.not responding": "không phản hồi",
+  "reason.host error": "lỗi host",
+  "reason.game abort": "game tự dừng",
+  "doctor.cannot.too_big": "Tệp này lớn hơn 64 MiB, mức tối đa công cụ tóm tắt đọc."
 }

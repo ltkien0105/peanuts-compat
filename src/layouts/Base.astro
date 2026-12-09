@@ -14,6 +14,7 @@ const nav = [['home', ''], ['devices', 'devices/'], ['doctor', 'doctor/']] as co
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={t(lang, 'site.tagline')} />
+    <slot name="head" />
     <title>{title ? `${title} · ${t(lang, 'site.title')}` : t(lang, 'site.title')}</title>
   </head>
   <body>

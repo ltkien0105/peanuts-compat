@@ -40,6 +40,8 @@ dependencies: [1]
 - Save zips and build logs share the attachment URL form: only files in the log field, or named like a run log (`<title ID>-<date>-<time>`), are digested; `build-log-*` and `*.digest.*` are skipped.
 - Some reporters leave the form's first game picked: when no log names the form's title ID, the first log is used and the game and its version come from the log (`title_from_log`).
 - Network errors and 5xx are retried; an attachment that is gone (403/404/410) is cached as a failed digest; anything else stops the run.
+- The cache carries a digest version (a hash of `log_digest.py`, its rule files and `harvest.py`): when it changes, every issue and log is read again, and issues gone upstream drop out. A digest timeout or junk output is a failed digest; a network failure keeps the logs read so far and stops the run.
+- `since` is the run's start minus 5 minutes, so an issue updated mid-run is not skipped; `generated` only moves when the records change.
 - First full run: 1,081 issues, 480 Game problem records, 320 logs digested in about 6 minutes.
 
 ## Verification
