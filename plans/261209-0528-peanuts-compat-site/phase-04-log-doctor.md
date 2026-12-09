@@ -35,7 +35,7 @@ The doctor page: drop a run log or bug-report zip, get upstream's digest in the 
 - Pyodide v314.0.8 from jsDelivr; `tools/copy-digest.mjs` (npm `prebuild`/`predev`) copies the vendored digest files and the site's `harvest.py` into `public/digest/` with a `files.json` manifest.
 - The browser runs the site's own `harvest.digest_fields`/`result_of`, so the result words match the compatibility pages.
 - Pre-filled link: only values that are options of the synced form are sent (`data/form.json`, written by the harvester); `device` only for the handhelds the form names.
-- Checked: the Dark Souls Remastered log and the #2185 bug-report zip give the Python digest line for line, and no request while reading. Not checked yet: the link on GitHub's form (needs a signed-in browser) and the Thor.
+- Checked: the Dark Souls Remastered log and the #2185 bug-report zip give the Python digest line for line, and no request while reading. Pre-filled link, checked signed in on 2026-12-09: GitHub fills text fields only (title, Model, Driver name, Anything else); dropdowns stay unset, so their picks are written into "Anything else". Not checked yet: the Thor.
 
 ## Verification
 
