@@ -28,8 +28,13 @@ Needs Node 22 or newer and [uv](https://docs.astral.sh/uv/).
 ```sh
 uv run tools/sync_upstream.py   # refresh upstream/
 uv run --group dev pytest       # Python tests
+uv run tools/harvest.py         # refresh data/ (set GITHUB_TOKEN to avoid the 60 requests an hour limit)
 npm ci && npm run build         # the site, into dist/
+PYTHON="$(uv python find)" npx playwright test   # Log Doctor smoke test
+uv run tools/check_no_game_data.py
 ```
+
+`.github/workflows/site.yml` does all of this every day and on each push to main, commits the refreshed `data/` back, and deploys to GitHub Pages.
 
 ## License
 

@@ -1,0 +1,72 @@
+name: site
+
+on:
+  schedule:
+    - cron: '17 3 * * *'   # daily
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # commits the refreshed data back for the next incremental run
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Sync upstream files
+        run: uv run tools/sync_upstream.py
+      - name: Harvest issues
+        run: uv run tools/harvest.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Python tests
+        run: uv run --group dev pytest
+
+      - name: Build the site
+        run: npm run build
+      - name: Log Doctor smoke test
+        run: |
+          npx playwright install --with-deps chromium
+          PYTHON="$(uv python find)" npx playwright test
+      - name: No game data, keys or raw logs
+        run: uv run tools/check_no_game_data.py
+
+      - name: Commit the refreshed data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data upstream
+          if git diff --cached --quiet; then echo 'data unchanged'; exit 0; fi
+          git commit -m 'chore: refresh data from upstream'
+          git pull --rebase
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build              # a failed build leaves the last good site up
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,7 +1,7 @@
 ---
 phase: 5
 title: "CI and deploy"
-status: pending
+status: in-progress
 priority: P2
 effort: "4h"
 dependencies: [1, 2, 3, 4]
