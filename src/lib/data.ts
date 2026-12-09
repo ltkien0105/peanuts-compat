@@ -1,0 +1,110 @@
+/** Build-time data: upstream's game catalog and the harvested reports (tools/harvest.py). */
+import catalog from '../../upstream/peanuts/games.json';
+import reportsFile from '../../data/reports.json';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const UPSTREAM = 'https://github.com/igawa6/peanuts-native';
+
+export interface Build { version: string; number: number; display: string }
+export interface Game {
+  title_id: string; name: string; builds: Build[]; companion: boolean; since?: string; note?: string;
+}
+export interface Report {
+  issue: number; url: string; state: 'open' | 'closed'; labels: string[]; created: string; updated: string; title: string;
+  title_id: string; game_version: string; app_version: string; device: string; model: string; chip: string; ram: string; android: string;
+  driver: string; driver_version: string; kind: string[]; logs: number; title_from_log: boolean;
+  log_driver: string; log_app_version: string; verdict: string; error: string; fps_median: number | null; result: string;
+}
+
+export const games: Game[] = (catalog.games as Game[]).slice().sort((a, b) => a.name.localeCompare(b.name));
+export const reports: Report[] = reportsFile.records as Report[];
+export const generated: string = reportsFile.generated;
+export const upstreamCommit: string = reportsFile.upstream_commit;
+export const gameById = new Map(games.map((g) => [g.title_id, g]));
+
+export type ResultClass = 'runs' | 'slow' | 'fails' | 'unclear' | 'nolog';
+export type DriverKind = 'system' | 'turnip' | 'panvk' | 'radv' | 'other' | 'unknown';
+
+/** The class of a report's result (tools/harvest.py writes Runs, Runs slow, Fails: <what>, Unclear, No log). */
+export function resultClass(r: Report): ResultClass {
+  if (r.result.startsWith('Runs slow')) return 'slow';
+  if (r.result.startsWith('Runs')) return 'runs';
+  if (r.result.startsWith('Fails')) return 'fails';
+  if (r.result.startsWith('Unclear')) return 'unclear';
+  return 'nolog';
+}
+
+/** What follows "Fails: ", in the digest's words. */
+export function failReason(r: Report): string {
+  return r.result.startsWith('Fails: ') ? r.result.slice(7) : '';
+}
+
+/** The kind of GPU driver: the log's word first (what was really loaded), else the form's pick. */
+export function driverKind(r: Report): DriverKind {
+  const text = (r.log_driver || r.driver).toLowerCase();
+  if (!text) return 'unknown';
+  if (text === 'system' || text.startsWith('system driver')) return 'system';
+  if (text.includes('turnip') || /\bt\d{2}\b/.test(text)) return 'turnip';
+  if (text.includes('panvk')) return 'panvk';
+  if (text.includes('radv')) return 'radv';
+  if (text.startsWith("i don't know")) return 'unknown';
+  return 'other';
+}
+
+/** The driver as a player would name it: the form's name and version, else the log's file name. */
+export function driverName(r: Report): string {
+  if (r.driver_version) return r.driver_version;
+  if (r.log_driver) return r.log_driver;
+  return r.driver;
+}
+
+/** A model name grouped loosely: case and spacing do not split a device in two. */
+export function modelKey(r: Report): string {
+  return (r.model || r.device || '?').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+export interface Summary { reports: number; withLog: number; runs: number; bestFps: number | null; open: number }
+
+function summarise(rs: Report[]): Summary {
+  const withLog = rs.filter((r) => resultClass(r) !== 'nolog');
+  const running = withLog.filter((r) => ['runs', 'slow'].includes(resultClass(r)));
+  const fps = running.map((r) => r.fps_median).filter((x): x is number => x !== null);
+  return { reports: rs.length, withLog: withLog.length, runs: running.length, bestFps: fps.length ? Math.max(...fps) : null,
+           open: rs.filter((r) => r.state === 'open').length };
+}
+
+const byGame = new Map<string, Report[]>();
+for (const r of reports) byGame.set(r.title_id, [...(byGame.get(r.title_id) ?? []), r]);
+
+/** A game's reports, newest first. */
+export function reportsFor(titleId: string): Report[] {
+  return (byGame.get(titleId) ?? []).slice().sort((a, b) => b.issue - a.issue);
+}
+
+export function summaryFor(titleId: string): Summary {
+  return summarise(byGame.get(titleId) ?? []);
+}
+
+/** The game's name, or its title ID when the catalog does not list it. */
+export function gameName(titleId: string): string {
+  return gameById.get(titleId)?.name ?? (titleId || '?');
+}
+
+/** Upstream note sections (## headings) the game page links to, when the note has them. */
+export function noteSections(titleId: string): { heading: string; url: string }[] {
+  const path = join(process.cwd(), 'upstream/dm/games', titleId, 'README.md');
+  if (!existsSync(path)) return [];
+  const headings = readFileSync(path, 'utf-8').split('\n').filter((l) => l.startsWith('## ')).map((l) => l.slice(3).trim());
+  return ['Frame rate', 'Open'].filter((h) => headings.includes(h)).map((heading) => ({
+    heading,
+    url: `${UPSTREAM}/blob/main/dm/games/${titleId}/README.md#${heading.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-')}`,
+  }));
+}
+
+/** Distinct values, most common first, for a filter's options. */
+export function distinct(rs: Report[], f: (r: Report) => string): string[] {
+  const n = new Map<string, number>();
+  for (const r of rs) { const v = f(r); if (v) n.set(v, (n.get(v) ?? 0) + 1); }
+  return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v]) => v);
+}

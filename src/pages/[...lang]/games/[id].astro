@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ReportTable from '../../../components/ReportTable.astro';
+import { langPaths, t, type Lang, type Key } from '../../../i18n';
+import { games, reportsFor, noteSections, UPSTREAM, type Game } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return langPaths().flatMap(({ params, props }) =>
+    games.map((game) => ({ params: { ...params, id: game.title_id }, props: { ...props, game } })));
+}
+const { lang, game } = Astro.props as { lang: Lang; game: Game };
+const rows = reportsFor(game.title_id);
+const sections = noteSections(game.title_id);
+---
+<Base lang={lang} title={game.name}>
+  <h1>{game.name} <code class="tid">{game.title_id}</code></h1>
+  <section>
+    <h2>{t(lang, 'game.versions')}</h2>
+    <p>{game.builds.map((b) => b.display).join(', ')}</p>
+    {game.since && <p>{t(lang, 'game.since', { version: game.since })}</p>}
+    {game.companion && <p>{t(lang, 'game.companion')}</p>}
+  </section>
+  {game.note && (
+    <section>
+      <h2>{t(lang, 'game.notes')}</h2>
+      <ul>
+        {sections.map((s) => <li><a href={s.url}>{t(lang, `note.${s.heading}` as Key)}</a></li>)}
+        <li><a href={`${UPSTREAM}/blob/main/${game.note}`}>{t(lang, 'game.note_link')}</a></li>
+      </ul>
+    </section>
+  )}
+  <section>
+    <h2>{t(lang, 'game.reports')}</h2>
+    {rows.length ? <ReportTable lang={lang} rows={rows} /> : <p>{t(lang, 'game.none')}</p>}
+    <p class="legend">{t(lang, 'legend')}</p>
+  </section>
+</Base>

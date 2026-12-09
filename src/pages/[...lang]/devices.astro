@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReportTable from '../../components/ReportTable.astro';
+import { langPaths, t, type Lang } from '../../i18n';
+import { reports, modelKey, distinct, type Report } from '../../lib/data';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const chips = distinct(reports, (r) => r.chip || '?');
+const group = (rs: Report[]) => {
+  const m = new Map<string, Report[]>();
+  for (const r of rs) m.set(modelKey(r), [...(m.get(modelKey(r)) ?? []), r]);
+  return [...m.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+};
+---
+<Base lang={lang} title={t(lang, 'nav.devices')} current="devices">
+  <h1>{t(lang, 'nav.devices')}</h1>
+  <p>{t(lang, 'devices.intro')}</p>
+  {chips.map((chip) => {
+    const rs = reports.filter((r) => (r.chip || '?') === chip);
+    return (
+      <details class="chip">
+        <summary><h2>{chip}</h2> <span class="muted">{t(lang, 'devices.reports', { n: rs.length })}</span></summary>
+        {group(rs).map(([, list]) => (
+          <section class="device">
+            <h3>{list[0].model || list[0].device} <span class="muted">{t(lang, 'devices.reports', { n: list.length })}</span></h3>
+            <ReportTable lang={lang} rows={list.slice().sort((a, b) => b.issue - a.issue)} filters={false} showGame />
+          </section>
+        ))}
+      </details>
+    );
+  })}
+  <p class="legend">{t(lang, 'legend')}</p>
+</Base>

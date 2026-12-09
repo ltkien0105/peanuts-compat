@@ -1,0 +1,38 @@
+---
+import Banner from '../components/Banner.astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import { t, href, type Lang, type Key } from '../i18n';
+import '../styles/global.css';
+
+interface Props { lang: Lang; title?: string; current?: 'home' | 'devices' | 'doctor' }
+const { lang, title, current } = Astro.props;
+const nav = [['home', ''], ['devices', 'devices/'], ['doctor', 'doctor/']] as const;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={t(lang, 'site.tagline')} />
+    <title>{title ? `${title} · ${t(lang, 'site.title')}` : t(lang, 'site.title')}</title>
+  </head>
+  <body>
+    <Banner lang={lang} />
+    <header class="top">
+      <a class="brand" href={href(lang)}>{t(lang, 'site.title')}</a>
+      <nav>
+        {nav.map(([id, path]) => (
+          <a href={href(lang, path)} aria-current={current === id ? 'page' : undefined}>{t(lang, `nav.${id}` as Key)}</a>
+        ))}
+        <LangSwitch lang={lang} />
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <a href="https://github.com/ltkien0105/peanuts-compat">{t(lang, 'footer.source')}</a>
+      · <a href="https://github.com/igawa6/peanuts-native/issues">{t(lang, 'footer.report')}</a>
+    </footer>
+  </body>
+</html>

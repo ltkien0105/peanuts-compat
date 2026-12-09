@@ -1,0 +1,10 @@
+---
+import { t, type Lang } from '../i18n';
+import { generated, upstreamCommit, UPSTREAM } from '../lib/data';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+<aside class="banner" role="note">
+  <strong>{t(lang, 'banner.unofficial')}</strong>
+  <span>{t(lang, 'banner.data', { date: generated.slice(0, 10) })}{' '}<a href={UPSTREAM}>igawa6/peanuts-native</a>{' @ '}<a href={`${UPSTREAM}/tree/${upstreamCommit}`}><code>{upstreamCommit.slice(0, 12)}</code></a></span>
+</aside>

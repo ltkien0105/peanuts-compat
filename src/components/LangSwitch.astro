@@ -1,0 +1,10 @@
+---
+import { t, href, otherLang, LOCALES, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+let path = Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : '';
+for (const l of LOCALES) if (path === l || path.startsWith(`${l}/`)) path = path.slice(l.length + 1);
+const other = otherLang(lang);
+---
+<a class="lang" href={href(other, path)} hreflang={other} lang={other}>{t(lang, 'lang.switch')}</a>

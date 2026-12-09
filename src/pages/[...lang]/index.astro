@@ -1,18 +1,61 @@
 ---
-import { langPaths, t, href, otherLang, type Lang } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { langPaths, t, href, type Lang } from '../../i18n';
+import { games, summaryFor } from '../../lib/data';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
+const rows = games.map((g) => ({ g, s: summaryFor(g.title_id) }));
 ---
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t(lang, 'site.title')}</title>
-  </head>
-  <body>
-    <h1>{t(lang, 'site.title')}</h1>
-    <p>{t(lang, 'site.tagline')}</p>
-    <a href={href(otherLang(lang))}>{t(lang, 'lang.switch')}</a>
-  </body>
-</html>
+<Base lang={lang} current="home">
+  <h1>{t(lang, 'site.title')}</h1>
+  <p>{t(lang, 'home.intro')}</p>
+  <div class="search" data-game-search>
+    <label for="q">{t(lang, 'home.search')}</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" />
+    <output data-count data-template={t(lang, 'home.count')} aria-live="polite">{t(lang, 'home.count', { shown: rows.length, total: rows.length })}</output>
+  </div>
+  <div class="scroll">
+    <table class="games">
+      <thead>
+        <tr>
+          <th scope="col">{t(lang, 'col.game')}</th>
+          <th scope="col">{t(lang, 'col.titleid')}</th>
+          <th scope="col">{t(lang, 'col.versions')}</th>
+          <th scope="col">{t(lang, 'col.companion')}</th>
+          <th scope="col" class="num">{t(lang, 'col.reports')}</th>
+          <th scope="col">{t(lang, 'col.runs')}</th>
+          <th scope="col" class="num">{t(lang, 'col.fps')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ g, s }) => (
+          <tr data-search={`${g.name} ${g.title_id}`.toLowerCase()}>
+            <td><a href={href(lang, `games/${g.title_id}/`)}>{g.name}</a></td>
+            <td><code>{g.title_id}</code></td>
+            <td>{g.builds.map((b) => b.display).join(', ')}</td>
+            <td>{t(lang, g.companion ? 'yes' : 'no')}</td>
+            <td class="num">{s.reports}</td>
+            <td>{s.withLog ? t(lang, 'runs.share', { runs: s.runs, logs: s.withLog }) : ''}</td>
+            <td class="num">{s.bestFps ?? ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-game-search]')!;
+  const input = box.querySelector('input')!;
+  const count = box.querySelector<HTMLOutputElement>('[data-count]')!;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('table.games tbody tr')];
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const r of rows) { r.hidden = !!q && !r.dataset.search!.includes(q); if (!r.hidden) shown++; }
+    count.value = count.dataset.template!.replace('{shown}', String(shown)).replace('{total}', String(rows.length));
+  };
+  input.addEventListener('input', apply);
+  apply();
+</script>

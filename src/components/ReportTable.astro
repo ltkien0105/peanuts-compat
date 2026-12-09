@@ -1,0 +1,93 @@
+---
+import { t, href, type Lang, type Key } from '../i18n';
+import { resultClass, failReason, driverKind, driverName, gameName, distinct, type Report } from '../lib/data';
+
+interface Props { lang: Lang; rows: Report[]; filters?: boolean; showGame?: boolean }
+const { lang, rows, filters = true, showGame = false } = Astro.props;
+const appOf = (r: Report) => r.log_app_version || r.app_version;
+const android = (r: Report) => r.android.replace(/^Android /i, '');
+const filterDefs: { key: string; label: Key; values: string[]; name: (v: string) => string }[] = [
+  { key: 'device', label: 'filter.device', values: distinct(rows, (r) => r.device), name: (v) => v },
+  { key: 'chip', label: 'filter.chip', values: distinct(rows, (r) => r.chip), name: (v) => v },
+  { key: 'driver', label: 'filter.driver', values: distinct(rows, driverKind), name: (v) => t(lang, `driver.${v}` as Key) },
+  { key: 'app', label: 'filter.app', values: distinct(rows, appOf), name: (v) => v },
+  { key: 'result', label: 'filter.result', values: distinct(rows, resultClass), name: (v) => t(lang, `result.${v}` as Key) },
+  { key: 'state', label: 'filter.state', values: distinct(rows, (r) => r.state), name: (v) => t(lang, `state.${v}` as Key) },
+];
+---
+<div class="reports" data-report-table>
+  {filters && (
+    <form class="filters" onsubmit="return false">
+      {filterDefs.map((f) => (
+        <label>
+          <span>{t(lang, f.label)}</span>
+          <select data-filter={f.key}>
+            <option value="">{t(lang, 'filter.all')}</option>
+            {f.values.map((v) => <option value={v}>{f.name(v)}</option>)}
+          </select>
+        </label>
+      ))}
+      <button type="reset">{t(lang, 'filter.reset')}</button>
+      <output data-count data-template={t(lang, 'filter.count')} aria-live="polite">{t(lang, 'filter.count', { shown: rows.length, total: rows.length })}</output>
+    </form>
+  )}
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t(lang, 'col.issue')}</th>
+          {showGame && <th scope="col">{t(lang, 'col.game')}</th>}
+          <th scope="col">{t(lang, 'col.device')}</th>
+          <th scope="col">{t(lang, 'col.chip')}</th>
+          <th scope="col">{t(lang, 'col.android')}</th>
+          <th scope="col">{t(lang, 'col.driver')}</th>
+          <th scope="col">{t(lang, 'col.app')}</th>
+          {!showGame && <th scope="col">{t(lang, 'col.version')}</th>}
+          <th scope="col">{t(lang, 'col.result')}</th>
+          <th scope="col" class="num">{t(lang, 'col.fps_median')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-device={r.device} data-chip={r.chip} data-driver={driverKind(r)} data-app={appOf(r)} data-result={resultClass(r)} data-state={r.state}>
+            <td><a href={r.url}>#{r.issue}</a> <span class={`state ${r.state}`}>{t(lang, `state.${r.state}` as Key)}</span></td>
+            {showGame && (
+              <td><a href={href(lang, `games/${r.title_id}/`)}>{gameName(r.title_id)}</a> <span class="muted">{r.game_version}</span></td>
+            )}
+            <td>{r.model || r.device}{r.model && r.device && <span class="muted"> · {r.device}</span>}</td>
+            <td>{r.chip}</td>
+            <td>{android(r)}</td>
+            <td>{driverName(r)} <span class="muted">({t(lang, `driver.${driverKind(r)}` as Key)})</span></td>
+            <td>{appOf(r)}</td>
+            {!showGame && (
+              <td>{r.game_version}{r.title_from_log && <span class="muted" title={t(lang, 'game.from_log')}> *</span>}</td>
+            )}
+            <td><span class={`result ${resultClass(r)}`} title={[r.verdict, r.error].filter(Boolean).join(' · ')}>{t(lang, `result.${resultClass(r)}` as Key)}{failReason(r) && `: ${failReason(r)}`}</span></td>
+            <td class="num">{r.fps_median ?? ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-report-table]')) {
+    const selects = [...box.querySelectorAll<HTMLSelectElement>('select[data-filter]')];
+    if (!selects.length) continue;
+    const rows = [...box.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const count = box.querySelector<HTMLOutputElement>('[data-count]')!;
+    const apply = () => {
+      let shown = 0;
+      for (const row of rows) {
+        const ok = selects.every((s) => !s.value || row.dataset[s.dataset.filter!] === s.value);
+        row.hidden = !ok;
+        if (ok) shown++;
+      }
+      count.value = count.dataset.template!.replace('{shown}', String(shown)).replace('{total}', String(rows.length));
+    };
+    for (const s of selects) s.addEventListener('change', apply);
+    box.querySelector('form')!.addEventListener('reset', () => setTimeout(apply));
+    apply();
+  }
+</script>
