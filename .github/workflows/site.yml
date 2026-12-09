@@ -50,6 +50,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: data
+          include-hidden-files: true   # upstream/.github/ISSUE_TEMPLATE holds the form the harvester reads
           path: |
             data/
             upstream/

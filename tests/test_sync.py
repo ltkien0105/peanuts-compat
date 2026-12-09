@@ -48,6 +48,14 @@ def test_second_run_is_identical_and_drops_stale(tmp_path):
     assert {p: (dest / p).read_bytes() for p in listing(dest)} == first
 
 
+def test_a_game_without_a_note_is_skipped(tmp_path):
+    src = fake_upstream(tmp_path / 'src', skip=('dm/games/0100AAAA00000000/README.md',))
+    dest = tmp_path / 'upstream'
+    su.sync(dest, src)
+    assert (dest / 'dm/games/0100AAAA00000000/game.tsv').exists()
+    assert not (dest / 'dm/games/0100AAAA00000000/README.md').exists()
+
+
 def test_missing_file_fails_with_its_path(tmp_path):
     src = fake_upstream(tmp_path / 'src', skip=('dm/tools/errors.tsv',))
     with pytest.raises(su.SyncError, match='dm/tools/errors.tsv'):

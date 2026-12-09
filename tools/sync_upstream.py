@@ -37,7 +37,7 @@ class SyncError(Exception):
 
 
 def game_paths(games_json: Path) -> list[str]:
-    """dm/games/<id>/game.tsv and README.md for every title ID in games.json"""
+    """dm/games/<id>/game.tsv and README.md for every title ID in games.json (a missing README.md is skipped: the game page then has no note links)"""
     games = json.loads(games_json.read_text(encoding='utf-8'))['games']
     out = []
     for g in games:
@@ -59,6 +59,7 @@ def sparse(src: Path, paths: list[str]) -> None:
 
 
 def copy(src: Path, dest: Path, paths: list[str], commit: str) -> None:
+    paths = [p for p in paths if not (p.startswith('dm/games/') and p.endswith('/README.md') and not (src / p).is_file())]
     missing = [p for p in paths if not (src / p).is_file()]
     if missing:
         raise SyncError('upstream is missing listed files:\n  ' + '\n  '.join(missing))
