@@ -9,10 +9,13 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "predev": "node tools/copy-digest.mjs",
     "build": "astro build",
+    "prebuild": "node tools/copy-digest.mjs",
     "preview": "astro preview",
-    "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "test:doctor": "playwright test",
+    "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.4.14"

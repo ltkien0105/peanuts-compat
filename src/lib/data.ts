@@ -3,6 +3,7 @@ import catalog from '../../upstream/peanuts/games.json';
 import reportsFile from '../../data/reports.json';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { classOf, reasonOf, type ResultClass } from './result';
 
 export const UPSTREAM = 'https://github.com/igawa6/peanuts-native';
 
@@ -23,22 +24,11 @@ export const generated: string = reportsFile.generated;
 export const upstreamCommit: string = reportsFile.upstream_commit;
 export const gameById = new Map(games.map((g) => [g.title_id, g]));
 
-export type ResultClass = 'runs' | 'slow' | 'fails' | 'unclear' | 'nolog';
+export type { ResultClass };
 export type DriverKind = 'system' | 'turnip' | 'panvk' | 'radv' | 'other' | 'unknown';
 
-/** The class of a report's result (tools/harvest.py writes Runs, Runs slow, Fails: <what>, Unclear, No log). */
-export function resultClass(r: Report): ResultClass {
-  if (r.result.startsWith('Runs slow')) return 'slow';
-  if (r.result.startsWith('Runs')) return 'runs';
-  if (r.result.startsWith('Fails')) return 'fails';
-  if (r.result.startsWith('Unclear')) return 'unclear';
-  return 'nolog';
-}
-
-/** What follows "Fails: ", in the digest's words. */
-export function failReason(r: Report): string {
-  return r.result.startsWith('Fails: ') ? r.result.slice(7) : '';
-}
+export const resultClass = (r: Report): ResultClass => classOf(r.result);
+export const failReason = (r: Report): string => reasonOf(r.result);
 
 /** The kind of GPU driver: the log's word first (what was really loaded), else the form's pick. */
 export function driverKind(r: Report): DriverKind {

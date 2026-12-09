@@ -155,6 +155,7 @@ def test_run_writes_records_and_is_incremental(tmp_path):
     assert r1['issue'] == 1 and r1['result'] == 'Runs' and r1['log_driver'] == 'system' and r1['logs'] == 1 and r1['fps_median'] == 59.7
     assert r3['issue'] == 3 and r3['result'] == 'No log' and r3['state'] == 'closed' and r3['title_id'] == '010015100B514000'
     assert 'generated' in rep and 'upstream_commit' in rep and r1['title_from_log'] is False
+    assert {f['id'] for f in json.loads((tmp_path / 'form.json').read_text(encoding='utf-8'))} >= set(issue_form.REQUIRED)
     # nothing changed: nothing parsed or digested again
     stats = run(tmp_path, fake)
     assert stats['changed'] == 0 and stats['digested'] == 0 and fake.since[-1] == '2026-12-01T00:00:00Z'

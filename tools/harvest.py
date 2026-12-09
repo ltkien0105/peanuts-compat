@@ -279,6 +279,10 @@ def record(issue: dict, f: dict, logs: list, picked, g: dict | None, builds: dic
     return r
 
 
+def write_json(path: Path, obj, sort_keys: bool = False) -> None:
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1, sort_keys=sort_keys) + '\n', encoding='utf-8', newline='\n')
+
+
 def load(path: Path, default):
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else default
 
@@ -321,8 +325,9 @@ def harvest(token: str | None, data: Path = DATA, fetch=fetch_issues, comments=f
     out = {'generated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'upstream_commit': commit,
            'records': [reports[k] for k in sorted(reports)]}
     data.mkdir(parents=True, exist_ok=True)
-    (data / 'reports.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    (data / 'cache.json').write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    write_json(data / 'reports.json', out)
+    write_json(data / 'cache.json', cache, sort_keys=True)
+    write_json(data / 'form.json', fields)          # the Log Doctor's pre-filled issue link checks its values against these
     return {'fetched': fetched, 'changed': len(todo), 'digested': len(want), 'records': len(out['records'])}
 
 

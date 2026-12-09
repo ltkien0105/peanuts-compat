@@ -1,7 +1,7 @@
 ---
 phase: 4
 title: "Log Doctor"
-status: pending
+status: completed
 priority: P2
 effort: "1d"
 dependencies: [1, 2]
@@ -29,6 +29,13 @@ The doctor page: drop a run log or bug-report zip, get upstream's digest in the 
 5. "Report this": a link to `https://github.com/igawa6/peanuts-native/issues/new?template=1_game_problem.yml` with the form fields filled from the digest (`game`, `release`, `device`, `chip`, `android`, `driver`), plus a note to attach the log file by hand (a URL cannot carry a file). Check which dropdown values GitHub accepts in a URL; skip a field rather than send a value that is not an option.
 6. Page text in English and Vietnamese; the digest itself stays in English as upstream writes it.
 7. Privacy line on the page: the log is read on this device only. No analytics.
+
+## Built (2026-12-09)
+
+- Pyodide v314.0.8 from jsDelivr; `tools/copy-digest.mjs` (npm `prebuild`/`predev`) copies the vendored digest files and the site's `harvest.py` into `public/digest/` with a `files.json` manifest.
+- The browser runs the site's own `harvest.digest_fields`/`result_of`, so the result words match the compatibility pages.
+- Pre-filled link: only values that are options of the synced form are sent (`data/form.json`, written by the harvester); `device` only for the handhelds the form names.
+- Checked: the Dark Souls Remastered log and the #2185 bug-report zip give the Python digest line for line, and no request while reading. Not checked yet: the link on GitHub's form (needs a signed-in browser) and the Thor.
 
 ## Verification
 

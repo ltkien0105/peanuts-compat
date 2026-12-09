@@ -67,7 +67,7 @@ def copy(src: Path, dest: Path, paths: list[str], commit: str) -> None:
     for p in paths:
         (dest / p).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src / p, dest / p)
-    (dest / 'COMMIT').write_text(commit + '\n', encoding='utf-8')
+    (dest / 'COMMIT').write_text(commit + '\n', encoding='utf-8', newline='\n')
 
 
 def sync(dest: Path, source: Path | None = None) -> str:

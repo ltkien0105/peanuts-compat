@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langPaths, t, type Lang, type Key } from '../../i18n';
+import { reports, games, resultClass } from '../../lib/data';
+import form from '../../../data/form.json';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const PREFILL = ['game', 'release', 'device', 'chip', 'android', 'driver'];
+// What the client script needs, and nothing more: known issues, the form's options, the catalog's names and build names.
+const data = {
+  reports: reports.map((r) => ({ issue: r.issue, url: r.url, state: r.state, title: r.title, title_id: r.title_id, error: r.error,
+                                 cls: resultClass(r), result: r.result })),
+  form: Object.fromEntries(form.filter((f) => PREFILL.includes(f.id)).map((f) => [f.id, f.options])),
+  games: Object.fromEntries(games.map((g) => [g.title_id, { name: g.name, builds: Object.fromEntries(g.builds.map((b) => [b.number, b.display])) }])),
+  base: import.meta.env.BASE_URL.replace(/\/?$/, '/'),
+};
+const strings = Object.fromEntries((['doctor.status.loading', 'doctor.status.files', 'doctor.status.ready', 'doctor.status.reading',
+  'doctor.status.failed', 'doctor.cannot', 'doctor.copied', 'doctor.copy', 'result.runs', 'result.slow', 'result.fails', 'result.unclear',
+  'result.nolog', 'state.open', 'state.closed', 'doctor.known.none'] as Key[]).map((k) => [k, t(lang, k)]));
+// JSON inside a script element: "<" written as an escape so no "</script>" can end it early
+const inline = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u' + '003c');
+---
+<Base lang={lang} title={t(lang, 'doctor.title')} current="doctor">
+  <h1>{t(lang, 'doctor.title')}</h1>
+  <p>{t(lang, 'doctor.intro')}</p>
+  <p class="privacy"><strong>{t(lang, 'doctor.privacy')}</strong></p>
+  <p class="muted">{t(lang, 'doctor.size')}</p>
+
+  <div id="doctor">
+    <p class="status" role="status" aria-live="polite" data-status>{t(lang, 'doctor.status.loading')}</p>
+    <label class="drop" data-drop>
+      <span>{t(lang, 'doctor.drop')}</span>
+      <input type="file" accept=".log,.txt,.zip" data-file />
+    </label>
+    <p class="error" hidden data-error></p>
+
+    <section hidden data-out>
+      <h2>{t(lang, 'doctor.result')}</h2>
+      <dl class="facts">
+        <dt>{t(lang, 'doctor.game')}</dt><dd data-f="game"></dd>
+        <dt>{t(lang, 'col.result')}</dt><dd data-f="result"></dd>
+        <dt>{t(lang, 'doctor.verdict')}</dt><dd data-f="verdict"></dd>
+        <dt>{t(lang, 'doctor.error')}</dt><dd data-f="error"></dd>
+        <dt>{t(lang, 'doctor.fps')}</dt><dd data-f="fps"></dd>
+        <dt>{t(lang, 'doctor.driver')}</dt><dd data-f="driver"></dd>
+        <dt>{t(lang, 'doctor.app')}</dt><dd data-f="app"></dd>
+      </dl>
+      <h3>{t(lang, 'doctor.digest')}</h3>
+      <button type="button" data-copy>{t(lang, 'doctor.copy')}</button>
+      <pre class="digest" lang="en" tabindex="0" data-text></pre>
+
+      <h2>{t(lang, 'doctor.known')}</h2>
+      <p class="muted">{t(lang, 'doctor.known.intro')}</p>
+      <ul data-known></ul>
+
+      <h2>{t(lang, 'doctor.report')}</h2>
+      <p>{t(lang, 'doctor.report.intro')}</p>
+      <p><a data-report href="https://github.com/igawa6/peanuts-native/issues/new?template=1_game_problem.yml">{t(lang, 'doctor.report.link')}</a></p>
+    </section>
+  </div>
+
+  <script type="application/json" id="doctor-data" set:html={inline(data)} />
+  <script type="application/json" id="doctor-strings" set:html={inline(strings)} />
+</Base>
+
+<script>
+  import { start } from '../../scripts/doctor';
+  start();
+</script>
