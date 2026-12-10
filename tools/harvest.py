@@ -305,11 +305,11 @@ def record(issue: dict, f: dict, logs: list, g: dict | None, builds: dict | None
         'device': f.get('device', ''), 'model': f.get('model', ''), 'chip': f.get('chip', ''), 'ram': f.get('ram', ''), 'android': f.get('android', ''),
         'driver': f.get('driver', ''), 'driver_version': f.get('driver_version', ''), 'kind': f.get('kind', []),
         'logs': len(logs), 'title_from_log': False,
-        'log_driver': '', 'log_app_version': '', 'verdict': '', 'error': '', 'fps_median': None,
+        'log_driver': '', 'log_app_version': '', 'verdict': '', 'error': '', 'fps_median': None, 'stage': None,
         'result': result_of(g),
     }
     if g and not g.get('failed'):
-        r.update({k: g[k] for k in ('title_id', 'log_driver', 'log_app_version', 'verdict', 'error', 'fps_median')})
+        r.update({k: g[k] for k in ('title_id', 'log_driver', 'log_app_version', 'verdict', 'error', 'fps_median', 'stage')})
         r['title_from_log'] = g['title_id'] != tid
         if r['title_from_log']:
             n = g.get('game_build')

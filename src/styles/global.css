@@ -1,12 +1,12 @@
 :root {
   color-scheme: light dark;
-  --bg: #fdfdfc; --fg: #1d1d1b; --muted: #6b6b66; --line: #deded8; --accent: #1f5fbf; --banner: #fff6d6;
+  --bg: #fdfdfc; --fg: #1d1d1b; --muted: #6b6b66; --line: #deded8; --accent: #1f5fbf; --banner: #fff6d6; --warn: #a35c00;
   --runs: #1e7a3a; --slow: #8a6400; --fails: #b3261e; --unclear: #5f5f5a;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #161615; --fg: #ececea; --muted: #a3a39d; --line: #3a3a37; --accent: #7fb0ff; --banner: #3a3216;
+  :root { --bg: #161615; --fg: #ececea; --muted: #a3a39d; --line: #3a3a37; --accent: #7fb0ff; --banner: #3a3216; --warn: #ffb454;
           --runs: #6fd38b; --slow: #f0c35a; --fails: #ff8a80; --unclear: #bdbdb7; }
 }
 * { box-sizing: border-box; }
@@ -26,6 +26,7 @@ h2 { font-size: 1.2rem; }
 .tid { font-size: 0.7em; color: var(--muted); font-weight: normal; }
 .muted { color: var(--muted); }
 .small { font-size: 0.85em; }
+.flaky { color: var(--warn); font-weight: 600; }
 .legend { font-size: 0.85rem; color: var(--muted); }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }

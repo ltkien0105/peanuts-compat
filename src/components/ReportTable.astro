@@ -1,6 +1,6 @@
 ---
 import { t, href, reason, type Lang, type Key } from '../i18n';
-import { resultClass, failReason, driverKind, driverName, formDriverIfOther, gameName, gameById, distinct, type Report } from '../lib/data';
+import { resultClass, failReason, failedWhen, flaky, driverKind, driverName, formDriverIfOther, gameName, gameById, distinct, type Report } from '../lib/data';
 
 interface Props { lang: Lang; rows: Report[]; filters?: boolean; showGame?: boolean }
 const { lang, rows, filters = true, showGame = false } = Astro.props;
@@ -66,7 +66,9 @@ const filterDefs: { key: string; label: Key; values: string[]; name: (v: string)
             {!showGame && (
               <td>{r.game_version}{r.title_from_log && <span class="muted" title={t(lang, 'game.from_log')}> *</span>}</td>
             )}
-            <td><span class={`result ${resultClass(r)}`} title={[r.verdict, r.error].filter(Boolean).join(' · ')}>{t(lang, `result.${resultClass(r)}` as Key)}{failReason(r) && `: ${reason(lang, failReason(r))}`}</span></td>
+            <td><span class={`result ${resultClass(r)}`} title={[r.verdict, r.error].filter(Boolean).join(' · ')}>{t(lang, `result.${resultClass(r)}` as Key)}{failReason(r) && `: ${reason(lang, failReason(r))}`}</span>
+              {failedWhen(r) && <div class="muted small">{t(lang, `when.${failedWhen(r)}` as Key)}</div>}
+              {flaky(r) && <div class="small flaky" title={t(lang, 'flaky.title')}>{t(lang, 'flaky')}</div>}</td>
             <td class="num">{r.fps_median ?? ''}</td>
           </tr>
         ))}

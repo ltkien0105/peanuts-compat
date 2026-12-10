@@ -106,5 +106,9 @@
   "doctor.cannot.too_big": "This file is larger than 64 MiB, the most the digest reads.",
   "run.of": "log {run} of {runs}",
   "driver.form_said": "form: {driver}",
-  "driver.mentions": "comments mention: {drivers}"
+  "driver.mentions": "comments mention: {drivers}",
+  "when.start": "at start, before the game draws",
+  "when.play": "while playing",
+  "flaky": "sometimes works",
+  "flaky.title": "This issue has, with this same driver, both a log that fails and a log that runs: the problem comes and goes."
 }

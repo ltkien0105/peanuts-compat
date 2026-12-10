@@ -20,6 +20,8 @@ export interface Report {
   run: number; runs: number;
   /** driver names the reporter wrote in comments: a hint, not a result */
   driver_mentions: string[];
+  /** log_digest's stage the log reached (8: the game's frame loop) */
+  stage: number | null;
 }
 
 export const games: Game[] = (catalog.games as Game[]).slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -66,6 +68,31 @@ export function formDriverIfOther(r: Report): string {
   const log = r.log_driver.toLowerCase();
   return !w.length || w.some((x) => log.includes(x)) ? '' : form;
 }
+
+const FRAME_LOOP = 8;
+
+/** Where a failed run stopped: before the game drew (at start) or in its frame loop (while playing); '' when it did not fail. */
+export function failedWhen(r: Report): 'start' | 'play' | '' {
+  if (resultClass(r) !== 'fails' || r.stage == null) return '';
+  return r.stage < FRAME_LOOP ? 'start' : 'play';
+}
+
+const key = (r: Report) => `${r.issue}|${r.log_driver}`;
+const mixed = new Set<string>();
+{
+  const seen = new Map<string, Set<string>>();
+  for (const r of reportsFile.records as Report[]) {
+    if (!r.log_driver) continue;
+    const c = classOf(r.result);
+    const s = seen.get(key(r)) ?? new Set<string>();
+    s.add(c === 'slow' ? 'runs' : c);
+    seen.set(key(r), s);
+    if (s.has('fails') && s.has('runs')) mixed.add(key(r));
+  }
+}
+
+/** The same issue and driver has both a failed and a running log: the problem comes and goes. */
+export const flaky = (r: Report): boolean => mixed.has(key(r));
 
 /** How many issues the rows come from: an issue with several run logs is one report. */
 export const issueCount = (rs: Report[]): number => new Set(rs.map((r) => r.issue)).size;

@@ -212,6 +212,7 @@ def test_every_run_log_is_a_record_with_its_own_driver(tmp_path):
     assert stats['digested'] == 3 and stats['records'] == 3
     assert [(r['run'], r['runs'], r['log_driver'], r['result']) for r in rows] == [
         (1, 3, 'system', 'Runs'), (2, 3, 'Turnip_T30', 'Fails: crash'), (3, 3, 'Turnip_T30', 'Runs')]
+    assert [r['stage'] for r in rows] == [8, 7, 8]          # the crash came before the frame loop: at start
     assert all(r['issue'] == 1 and r['driver_version'] == 'T30 R26' for r in rows)
     assert rows[0]['driver_mentions'] == ['T30', 'Mr. Purple']
 

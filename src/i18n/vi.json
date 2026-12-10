@@ -106,5 +106,9 @@
   "doctor.cannot.too_big": "Tệp này lớn hơn 64 MiB, mức tối đa công cụ tóm tắt đọc.",
   "run.of": "log {run}/{runs}",
   "driver.form_said": "form khai: {driver}",
-  "driver.mentions": "bình luận nhắc: {drivers}"
+  "driver.mentions": "bình luận nhắc: {drivers}",
+  "when.start": "lúc khởi động, trước khi vẽ hình",
+  "when.play": "khi đang chơi",
+  "flaky": "lúc được lúc không",
+  "flaky.title": "Issue này, cùng driver này, có cả log bị lỗi lẫn log chạy được: lỗi lúc có lúc không."
 }
