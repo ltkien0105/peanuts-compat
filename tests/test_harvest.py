@@ -74,13 +74,29 @@ def test_attachments_skip_saves_and_take_run_logs_from_comments():
     f = hv.parse_body(b, FIELDS)
     comment = ('Another run: [x](https://github.com/user-attachments/files/444/0100AAAA00000000-20261209-010101.log) and a save [s](https://github.com/user-attachments/files/555/save.zip)'
                ' [d](https://github.com/user-attachments/files/666/0100AAAA00000000-20261209-010101.digest.txt)')
-    logs = hv.attachments(f, b, [comment])
+    logs = hv.attachments(f, b, [('someone', comment)], 'reporter')
     assert [n for _, n in logs] == ['010055D009F78000-20261208-100404.zip', '0100AAAA00000000-20261209-010101.log']
-    assert hv.pick_log(logs[::-1], '010055D009F78000')[1].startswith('010055D009F78000')
-    assert hv.pick_log([('u', 'nxnative.log.010055D009F78000-1.log')], '010055D009F78000') is not None
-    assert hv.pick_log(logs, '0100BBBB00000000') == logs[0]       # the game is then read from the log
-    assert hv.pick_log(logs, '')[1] == logs[0][1]
-    assert hv.pick_log([], '010055D009F78000') is None
+
+
+def test_the_reporters_own_comments_may_name_a_log_anything():
+    zero = 'Here is the crash: [0.zip](https://github.com/user-attachments/files/35971689/0.zip)'
+    assert hv.attachments({}, '', [('reporter', zero)], 'reporter') == [('https://github.com/user-attachments/files/35971689/0.zip', '0.zip')]
+    assert hv.attachments({}, '', [('someone', zero)], 'reporter') == []          # another user's 0.zip may be a save
+    assert hv.attachments({}, '', [('reporter', '[s](https://github.com/user-attachments/files/5/build-log-0100AAAA00000000-1.zip)')], 'reporter') == []
+
+
+def test_driver_names_in_the_reporters_comments():
+    said = [('owner', 'Which driver did you use before, T25?'),
+            ('reporter', 'Previously, I was using turnipZ 0.5.0, and now T30 mrpurple [x](https://github.com/user-attachments/files/1/T99.zip)')]
+    assert hv.driver_mentions(said, 'reporter') == ['T30', 'Mr. Purple', 'TurnipZ']
+    assert hv.driver_mentions(said, '') == []
+
+
+def test_own_runs_keep_the_issues_game_else_all():
+    a, b = hv.digest_fields(digest_json()), hv.digest_fields(digest_json(game='Other 0100AAAA00000000 version 1'))
+    assert hv.own_runs([b, a, {'failed': 'not a run log'}, None], '010055D009F78000') == [a]
+    assert hv.own_runs([b, a], '0100BBBB00000000') == [b, a]
+    assert hv.own_runs([{'failed': 'x'}], '010055D009F78000') == []
 
 
 def test_build_logs_in_the_log_field_are_skipped():
@@ -173,6 +189,31 @@ def test_the_game_comes_from_the_log_when_the_form_names_another(tmp_path):
     r = json.loads((tmp_path / 'reports.json').read_text(encoding='utf-8'))['records'][0]
     assert r['title_id'] == '010055D009F78000' and r['title_from_log'] is True
     assert r['game_version'] == hv.build_names().get(('010055D009F78000', 131072), 'v131072')
+
+
+def test_every_run_log_is_a_record_with_its_own_driver(tmp_path):
+    """A reporter who tries another driver and posts its logs in comments: each log is a row with the driver the log loaded"""
+    class Two(Fake):
+        def comments(self, n, token):
+            return [('reporter', 'With T30 mrpurple: [0.zip](https://github.com/user-attachments/files/21/0.zip)'
+                                 ' [r](https://github.com/user-attachments/files/22/010055D009F78000-20261207-160737.zip)')]
+
+        def digest(self, url, name):
+            self.digests.append(url)
+            if '/21/' in url:
+                return hv.digest_fields(digest_json(kind='crashed', label='crashed', error='crash-game-null', stage=7, fps=None, driver_kind='custom (Turnip_T30)'))
+            if '/22/' in url:
+                return hv.digest_fields(digest_json(fps=35.2, driver_kind='custom (Turnip_T30)'))
+            return hv.digest_fields(digest_json())
+    it = issue(1, body('issue_current.md'), comments=2)
+    it['user'] = {'login': 'reporter'}
+    stats = run(tmp_path, Two([it]))
+    rows = json.loads((tmp_path / 'reports.json').read_text(encoding='utf-8'))['records']
+    assert stats['digested'] == 3 and stats['records'] == 3
+    assert [(r['run'], r['runs'], r['log_driver'], r['result']) for r in rows] == [
+        (1, 3, 'system', 'Runs'), (2, 3, 'Turnip_T30', 'Fails: crash'), (3, 3, 'Turnip_T30', 'Runs')]
+    assert all(r['issue'] == 1 and r['driver_version'] == 'T30 R26' for r in rows)
+    assert rows[0]['driver_mentions'] == ['T30', 'Mr. Purple']
 
 
 def test_a_changed_form_stops_the_run(tmp_path):

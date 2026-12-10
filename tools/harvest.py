@@ -70,6 +70,12 @@ FAIL_WORDS = {'driver_lost': 'GPU driver lost', 'crashed': 'crash', 'java_crash'
               'killed': 'killed by Android', 'hang': 'hang', 'anr': 'not responding', 'host_fatal': 'host error', 'host_error': 'host error'}
 FRAME_LOOP = 8              # log_digest's stage number of the game's frame loop
 SLOW_FPS = 20
+MAX_RUNS = 8                # run logs read per issue, the body's and the comments' together
+# driver names a reporter writes in a comment ("better with T30 mrpurple"): shown as a hint, never read as a result
+DRIVER_WORDS = [(re.compile(r'\bT\d{2}\b'), None), (re.compile(r'mr\.?\s*purple', re.I), 'Mr. Purple'), (re.compile(r'turnip\s*z\b', re.I), 'TurnipZ'),
+                (re.compile(r'turnip\s*duo', re.I), 'Turnip Duo'), (re.compile(r'\bgen\s*8\b', re.I), 'Gen8'),
+                (re.compile(r'\b(?:qualcomm|system) driver', re.I), 'System driver'), (re.compile(r'\bpanvk\b', re.I), 'PanVK'),
+                (re.compile(r'\bradv\b', re.I), 'RADV')]
 
 
 class HarvestError(Exception):
@@ -128,10 +134,11 @@ def app_version(release: str) -> str:
     return 'test build' if 'test' in release.lower() else release.strip()
 
 
-def attachments(f: dict, body: str, comments: list[str]) -> list[tuple[str, str]]:
-    """(url, file name) of the run logs: any log-like file in the form's log field, and files named like a run log anywhere"""
+def attachments(f: dict, body: str, comments: list[tuple[str, str]], author: str = '') -> list[tuple[str, str]]:
+    """(url, file name) of the run logs: any log-like file in the form's log field or in the reporter's own comments ("0.zip"),
+    and files named like a run log anywhere; the digest drops what is not a run log"""
     seen, out = set(), []
-    for text, any_name in [(f.get('log', ''), True), (body, False), *((c, False) for c in comments)]:
+    for text, any_name in [(f.get('log', ''), True), (body, False), *((c, bool(author) and who == author) for who, c in comments)]:
         for m in ATTACHMENT.finditer(text or ''):
             url, name = m.group(0), urllib.parse.unquote(m.group(1))
             ok = LOG_EXT.search(name) if any_name else RUN_LOG_NAME.match(name)
@@ -141,9 +148,23 @@ def attachments(f: dict, body: str, comments: list[str]) -> list[tuple[str, str]
     return out
 
 
-def pick_log(logs: list[tuple[str, str]], title_id: str) -> tuple[str, str] | None:
-    """The first log of the issue's own game (the title ID in its file name), else the first log: the game it ran is then read from the log"""
-    return next((x for x in logs if title_id and title_id in x[1].upper()), logs[0] if logs else None)
+def driver_mentions(comments: list[tuple[str, str]], author: str) -> list[str]:
+    """Driver names the reporter wrote in their comments, links left out"""
+    text = ' '.join(ATTACHMENT.sub('', c) for who, c in comments if author and who == author)
+    out = []
+    for rx, name in DRIVER_WORDS:
+        for m in rx.finditer(text):
+            v = name or m.group(0).upper()
+            if v not in out:
+                out.append(v)
+    return out
+
+
+def own_runs(digests: list[dict], title_id: str) -> list[dict]:
+    """The run logs that were read, of the issue's own game; when none is, all of them: the game is then read from each log"""
+    ok = [g for g in digests if g and not g.get('failed')]
+    mine = [g for g in ok if g['title_id'] == title_id]
+    return mine or ok
 
 
 # ------------------------------------------------------------------ the digest
@@ -253,10 +274,11 @@ def fetch_issues(since: str | None, token: str | None):
 
 
 def fetch_comments(number: int, token: str | None) -> list[str]:
+    """(author login, body) of each comment, oldest first"""
     out, url = [], f'{API}/repos/{REPO}/issues/{number}/comments?per_page=100'
     while url:
         page, url = gh_get(url, token)
-        out += [c.get('body') or '' for c in page]
+        out += [((c.get('user') or {}).get('login') or '', c.get('body') or '') for c in page]
     return out
 
 
@@ -268,7 +290,13 @@ def build_names(path: Path = GAMES_JSON) -> dict[tuple[str, int], str]:
     return {(g['title_id'], b['number']): b['display'] for g in games for b in g.get('builds', [])}
 
 
-def record(issue: dict, f: dict, logs: list, picked, g: dict | None, builds: dict | None = None) -> dict:
+def records(issue: dict, f: dict, logs: list, digests: list[dict], builds: dict | None = None, mentions: list[str] | None = None) -> list[dict]:
+    """One record per run log of the issue's game, in the order they were posted; one with no result when no run log was read"""
+    runs = own_runs(digests, game_of(f)[0]) or [None]
+    return [{**record(issue, f, logs, g, builds), 'run': i + 1, 'runs': len(runs), 'driver_mentions': mentions or []} for i, g in enumerate(runs)]
+
+
+def record(issue: dict, f: dict, logs: list, g: dict | None, builds: dict | None = None) -> dict:
     tid, gver = game_of(f)
     r = {
         'issue': issue['number'], 'url': issue['html_url'], 'state': issue['state'], 'labels': [lb['name'] for lb in issue.get('labels', [])],
@@ -326,7 +354,9 @@ def harvest(token: str | None, data: Path = DATA, fetch=fetch_issues, comments=f
     if cache.get('version') != version:
         # new digest rules or result code: every issue and log is read again, and issues gone upstream drop out
         cache, old = {'version': version, 'since': None, 'issues': {}, 'logs': {}}, {'records': []}
-    reports = {r['issue']: r for r in old['records']}
+    reports: dict[int, list[dict]] = {}
+    for r in old['records']:
+        reports.setdefault(r['issue'], []).append(r)
     todo, fetched = [], 0
     for issue in fetch(cache['since'], token):
         fetched += 1
@@ -338,9 +368,11 @@ def harvest(token: str | None, data: Path = DATA, fetch=fetch_issues, comments=f
         if f is None:
             reports.pop(issue['number'], None)
             continue
-        logs = attachments(f, issue.get('body') or '', comments(issue['number'], token) if issue.get('comments') else [])
-        todo.append((issue, f, logs, pick_log(logs, game_of(f)[0])))
-    want = {p[0]: p[1] for *_, p in todo if p and p[0] not in cache['logs']}
+        author = (issue.get('user') or {}).get('login') or ''
+        said = comments(issue['number'], token) if issue.get('comments') else []
+        logs = attachments(f, issue.get('body') or '', said, author)[:MAX_RUNS]
+        todo.append((issue, f, logs, driver_mentions(said, author)))
+    want = {u: n for *_, logs, _m in todo for u, n in logs if u not in cache['logs']}
     with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
         futures = {ex.submit(digest, u, want[u]): u for u in want}
         try:
@@ -355,15 +387,15 @@ def harvest(token: str | None, data: Path = DATA, fetch=fetch_issues, comments=f
                 data.mkdir(parents=True, exist_ok=True)
                 write_json(data / 'cache.json', saved, sort_keys=True)
             raise
-    for issue, f, logs, p in todo:
-        reports[issue['number']] = record(issue, f, logs, p, cache['logs'].get(p[0]) if p else None, builds)
+    for issue, f, logs, mentions in todo:
+        reports[issue['number']] = records(issue, f, logs, [cache['logs'].get(u) for u, _ in logs], builds, mentions)
     check_recent(cache['issues'])
     cache['since'] = stamp(started - OVERLAP)
     commit = COMMIT_FILE.read_text(encoding='utf-8').strip() if COMMIT_FILE.exists() else ''
-    records = [reports[k] for k in sorted(reports)]
-    same = records == old['records'] and commit == old.get('upstream_commit')
+    rows = [r for k in sorted(reports) for r in reports[k]]
+    same = rows == old['records'] and commit == old.get('upstream_commit')
     # "generated" is when the data last changed, so a run that changed nothing commits nothing
-    out = {'generated': old['generated'] if same and old.get('generated') else stamp(started), 'upstream_commit': commit, 'records': records}
+    out = {'generated': old['generated'] if same and old.get('generated') else stamp(started), 'upstream_commit': commit, 'records': rows}
     data.mkdir(parents=True, exist_ok=True)
     write_json(data / 'reports.json', out)
     write_json(data / 'cache.json', cache, sort_keys=True)

@@ -1,6 +1,6 @@
 ---
 import { t, href, reason, type Lang, type Key } from '../i18n';
-import { resultClass, failReason, driverKind, driverName, gameName, gameById, distinct, type Report } from '../lib/data';
+import { resultClass, failReason, driverKind, driverName, formDriverIfOther, gameName, gameById, distinct, type Report } from '../lib/data';
 
 interface Props { lang: Lang; rows: Report[]; filters?: boolean; showGame?: boolean }
 const { lang, rows, filters = true, showGame = false } = Astro.props;
@@ -50,14 +50,18 @@ const filterDefs: { key: string; label: Key; values: string[]; name: (v: string)
       <tbody>
         {rows.map((r) => (
           <tr data-device={r.device} data-chip={r.chip} data-driver={driverKind(r)} data-app={appOf(r)} data-result={resultClass(r)} data-state={r.state}>
-            <td><a href={r.url}>#{r.issue}</a> <span class={`state ${r.state}`}>{t(lang, `state.${r.state}` as Key)}</span></td>
+            <td><a href={r.url}>#{r.issue}</a> <span class={`state ${r.state}`}>{t(lang, `state.${r.state}` as Key)}</span>{r.runs > 1 && <span class="muted"> · {t(lang, 'run.of', { run: r.run, runs: r.runs })}</span>}</td>
             {showGame && (
               <td>{gameById.has(r.title_id) ? <a href={href(lang, `games/${r.title_id}/`)}>{gameName(r.title_id)}</a> : gameName(r.title_id)} <span class="muted">{r.game_version}</span></td>
             )}
             <td>{r.model || r.device}{r.model && r.device && <span class="muted"> · {r.device}</span>}</td>
             <td>{r.chip}</td>
             <td>{android(r)}</td>
-            <td>{driverName(r)} <span class="muted">({t(lang, `driver.${driverKind(r)}` as Key)})</span></td>
+            <td>
+              {driverName(r)} <span class="muted">({t(lang, `driver.${driverKind(r)}` as Key)})</span>
+              {formDriverIfOther(r) && <div class="muted small">{t(lang, 'driver.form_said', { driver: formDriverIfOther(r) })}</div>}
+              {r.run === 1 && r.driver_mentions.length > 0 && <div class="muted small">{t(lang, 'driver.mentions', { drivers: r.driver_mentions.join(', ') })}</div>}
+            </td>
             <td>{appOf(r)}</td>
             {!showGame && (
               <td>{r.game_version}{r.title_from_log && <span class="muted" title={t(lang, 'game.from_log')}> *</span>}</td>

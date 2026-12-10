@@ -16,6 +16,10 @@ export interface Report {
   title_id: string; game_version: string; app_version: string; device: string; model: string; chip: string; ram: string; android: string;
   driver: string; driver_version: string; kind: string[]; logs: number; title_from_log: boolean;
   log_driver: string; log_app_version: string; verdict: string; error: string; fps_median: number | null; result: string;
+  /** this run log's place among the issue's run logs (1-based), and how many there are */
+  run: number; runs: number;
+  /** driver names the reporter wrote in comments: a hint, not a result */
+  driver_mentions: string[];
 }
 
 export const games: Game[] = (catalog.games as Game[]).slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -42,12 +46,29 @@ export function driverKind(r: Report): DriverKind {
   return 'other';
 }
 
-/** The driver as a player would name it: the form's name and version, else the log's file name. */
+/** The driver the result belongs to: the one the log loaded, else what the form says. */
 export function driverName(r: Report): string {
-  if (r.driver_version) return r.driver_version;
-  if (r.log_driver) return r.log_driver;
-  return r.driver;
+  return r.log_driver || r.driver_version || r.driver;
 }
+
+const STOP = /^(driver|drivers|turnip|adreno|mesa|custom|another|other|the|by|for|example|numbers|and|vulkan|android)$/;
+const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP.test(w));
+
+/** The form's driver when the log loaded another one (the reporter changed driver), else ''. */
+export function formDriverIfOther(r: Report): string {
+  if (!r.log_driver) return '';
+  const form = r.driver_version || r.driver;
+  if (!form || /^i don.t know/i.test(form)) return '';
+  const formSystem = /^system\b/i.test(r.driver) && !r.driver_version;
+  if ((r.log_driver === 'system') !== formSystem) return form;
+  if (formSystem || !r.driver_version) return '';      // the same, or only a dropdown's family to compare with: not told apart
+  const w = words(r.driver_version);
+  const log = r.log_driver.toLowerCase();
+  return !w.length || w.some((x) => log.includes(x)) ? '' : form;
+}
+
+/** How many issues the rows come from: an issue with several run logs is one report. */
+export const issueCount = (rs: Report[]): number => new Set(rs.map((r) => r.issue)).size;
 
 /** A model name grouped loosely: case and spacing do not split a device in two. */
 export function modelKey(r: Report): string {
@@ -60,7 +81,7 @@ function summarise(rs: Report[]): Summary {
   const withLog = rs.filter((r) => resultClass(r) !== 'nolog');
   const running = withLog.filter((r) => ['runs', 'slow'].includes(resultClass(r)));
   const fps = running.map((r) => r.fps_median).filter((x): x is number => x !== null);
-  return { reports: rs.length, withLog: withLog.length, runs: running.length, bestFps: fps.length ? Math.max(...fps) : null,
+  return { reports: issueCount(rs), withLog: withLog.length, runs: running.length, bestFps: fps.length ? Math.max(...fps) : null,
            open: rs.filter((r) => r.state === 'open').length };
 }
 
@@ -69,7 +90,7 @@ for (const r of reports) byGame.set(r.title_id, [...(byGame.get(r.title_id) ?? [
 
 /** A game's reports, newest first. */
 export function reportsFor(titleId: string): Report[] {
-  return (byGame.get(titleId) ?? []).slice().sort((a, b) => b.issue - a.issue);
+  return (byGame.get(titleId) ?? []).slice().sort((a, b) => b.issue - a.issue || a.run - b.run);
 }
 
 export function summaryFor(titleId: string): Summary {

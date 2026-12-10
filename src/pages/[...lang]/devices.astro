@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ReportTable from '../../components/ReportTable.astro';
 import { langPaths, t, type Lang } from '../../i18n';
-import { reports, modelKey, distinct, type Report } from '../../lib/data';
+import { reports, modelKey, distinct, issueCount, type Report } from '../../lib/data';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -20,11 +20,11 @@ const group = (rs: Report[]) => {
     const rs = reports.filter((r) => (r.chip || '?') === chip);
     return (
       <details class="chip">
-        <summary><h2>{chip}</h2> <span class="muted">{t(lang, 'devices.reports', { n: rs.length })}</span></summary>
+        <summary><h2>{chip}</h2> <span class="muted">{t(lang, 'devices.reports', { n: issueCount(rs) })}</span></summary>
         {group(rs).map(([, list]) => (
           <section class="device">
-            <h3>{list[0].model || list[0].device} <span class="muted">{t(lang, 'devices.reports', { n: list.length })}</span></h3>
-            <ReportTable lang={lang} rows={list.slice().sort((a, b) => b.issue - a.issue)} filters={false} showGame />
+            <h3>{list[0].model || list[0].device} <span class="muted">{t(lang, 'devices.reports', { n: issueCount(list) })}</span></h3>
+            <ReportTable lang={lang} rows={list.slice().sort((a, b) => b.issue - a.issue || a.run - b.run)} filters={false} showGame />
           </section>
         ))}
       </details>

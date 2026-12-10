@@ -2268,6 +2268,10 @@
    "form": false,
    "updated": "2026-12-10T04:50:44Z"
   },
+  "2456": {
+   "form": false,
+   "updated": "2026-12-10T06:25:22Z"
+  },
   "246": {
    "form": false,
    "updated": "2026-11-21T03:03:03Z"
@@ -2730,7 +2734,7 @@
   },
   "392": {
    "form": true,
-   "updated": "2026-12-05T06:08:53Z"
+   "updated": "2026-12-10T06:24:14Z"
   },
   "393": {
    "form": true,
@@ -4413,6 +4417,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/34810100/01008CF01BAAC000-20261113-095317.log": {
+   "error": "crash-game-null",
+   "fps_median": null,
+   "game_build": 196608,
+   "log_app_version": "0.1.0",
+   "log_driver": "system",
+   "stage": 6,
+   "title_id": "01008CF01BAAC000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/34810182/01008CF01BAAC000-20261113-095317.log": {
    "error": "crash-game-null",
    "fps_median": null,
@@ -4446,6 +4461,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/34838033/01006F8002326000-20261113-204047.log": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 2228224,
+   "log_app_version": "0.1.0",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 7,
+   "title_id": "01006F8002326000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/34838091/01006F8002326000-20261113-204437.log": {
    "error": "unknown",
    "fps_median": null,
@@ -4476,6 +4502,17 @@
    "log_driver": "Turnip_Gen8_V39",
    "stage": 8,
    "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/34865409/0100152000022000-20261115-095915.log": {
+   "error": "unknown",
+   "fps_median": 59.8,
+   "game_build": 1441792,
+   "log_app_version": "0.1.1",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "0100152000022000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -4567,6 +4604,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/34966431/010055D009F78000-20261117-135403.log": {
+   "error": "unknown",
+   "fps_median": 59.7,
+   "game_build": 0,
+   "log_app_version": "0.1.3",
+   "log_driver": "Turnip_Adreno_Driver_27.0.0_TT6_hacky",
+   "stage": 8,
+   "title_id": "010055D009F78000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/34974836/0100000000010000-20261117-150734.log": {
    "error": "unknown",
    "fps_median": 59.8,
@@ -4600,6 +4648,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35002649/01006BB00C6F0000-20261118-082752.log": {
+   "error": "unknown",
+   "fps_median": 34.3,
+   "game_build": 131072,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_v26.3.0-R6",
+   "stage": 8,
+   "title_id": "01006BB00C6F0000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35002853/01006BB00C6F0000-20261118-082752.log": {
    "error": "unknown",
    "fps_median": 34.3,
@@ -4622,7 +4681,65 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35006318/0100F9F00C696000-20261118-103847.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 983040,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100F9F00C696000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35007225/01008CF01BAAC000-20261118-010651.log": {
+   "error": "unknown",
+   "fps_median": 59.2,
+   "game_build": 196608,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Gen8_V38",
+   "stage": 8,
+   "title_id": "01008CF01BAAC000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35007900/DOC-20261117-WA0003.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35008363/0100F9F00C696000-20261118-113556.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 983040,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100F9F00C696000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35008590/0100F9F00C696000-20261118-120004.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 983040,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100F9F00C696000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35008600/0100F9F00C696000-20261118-120334.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 983040,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100F9F00C696000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35009386/DOC-20261118-WA0000.txt": {
    "failed": "not a run log"
   },
   "https://github.com/user-attachments/files/35009642/0100F9F00C696000-20261118-123946.log": {
@@ -4647,6 +4764,28 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35013791/01008CF01BAAC000-20261118-112304.log.txt": {
+   "error": "unknown",
+   "fps_median": 59.9,
+   "game_build": 196608,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01008CF01BAAC000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35015445/01007EF00011E000-20261118-131038.log.txt": {
+   "error": "unknown",
+   "fps_median": 60.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.4",
+   "log_driver": "RADV_Xclipse_Mesa_27.0.0-devel-fe9b894_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35015503/01007EF00011E000-20261118-131038.log.txt": {
    "error": "unknown",
    "fps_median": 60.1,
@@ -4655,6 +4794,17 @@
    "log_driver": "RADV_Xclipse_Mesa_27.0.0-devel-fe9b894_",
    "stage": 8,
    "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35017897/010093801237C000-20261118-173812.log": {
+   "error": "unknown",
+   "fps_median": 60.4,
+   "game_build": 327680,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "010093801237C000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -4691,12 +4841,34 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35060893/010093801237C000-20261118-194425.log": {
+   "error": "crash-game-null",
+   "fps_median": 59.7,
+   "game_build": 327680,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010093801237C000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/35061060/04007EF01F8AE000-20261119-101833.log": {
    "failed": "not a run log"
   },
   "https://github.com/user-attachments/files/35061305/010018E011D92000-20261118-190901.log": {
    "error": "crash-game-null",
    "fps_median": 58.8,
+   "game_build": 393216,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "010018E011D92000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35061307/010018E011D92000-20261118-190557.log": {
+   "error": "crash-game-null",
+   "fps_median": 59.1,
    "game_build": 393216,
    "log_app_version": "0.1.4",
    "log_driver": "Turnip_Gen8_V39-patched",
@@ -4715,6 +4887,17 @@
    "title_id": "01007EF00011E000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35064070/010093801237C000-20261118-220820.log": {
+   "error": "crash-game-null",
+   "fps_median": 59.8,
+   "game_build": 327680,
+   "log_app_version": "0.1.4",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010093801237C000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
   },
   "https://github.com/user-attachments/files/35064728/0100000011D90000-20261118-211314.log": {
    "error": "unknown",
@@ -4746,6 +4929,28 @@
    "log_driver": "Mesa_Turnip_driver_v26.0.0-R2",
    "stage": 8,
    "title_id": "0100BA4026E94000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35078133/01004D300C5AE000-20261119-122320.log": {
+   "error": "unknown",
+   "fps_median": 11.8,
+   "game_build": 65536,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35078134/01004D300C5AE000-20261119-122858.log": {
+   "error": "unknown",
+   "fps_median": 18.5,
+   "game_build": 65536,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -4782,6 +4987,61 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35087236/0100453019AA8000-20261119-194324.log": {
+   "error": "game-abort",
+   "fps_median": 18.8,
+   "game_build": 131072,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100453019AA8000",
+   "verdict": "host FATAL",
+   "verdict_kind": "host_fatal"
+  },
+  "https://github.com/user-attachments/files/35087237/0100453019AA8000-20261119-195030.log": {
+   "error": "game-abort",
+   "fps_median": 23.8,
+   "game_build": 131072,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100453019AA8000",
+   "verdict": "host FATAL",
+   "verdict_kind": "host_fatal"
+  },
+  "https://github.com/user-attachments/files/35087240/0100453019AA8000-20261119-195103.log": {
+   "error": "unknown",
+   "fps_median": 29.5,
+   "game_build": 131072,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100453019AA8000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35087242/0100453019AA8000-20261119-194052.log": {
+   "error": "unknown",
+   "fps_median": 23.9,
+   "game_build": 131072,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100453019AA8000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35087244/0100453019AA8000-20261119-193556.log": {
+   "error": "unknown",
+   "fps_median": 30.7,
+   "game_build": 131072,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100453019AA8000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35087245/0100453019AA8000-20261119-193512.log": {
    "error": "game-abort",
    "fps_median": 21.0,
@@ -4792,6 +5052,28 @@
    "title_id": "0100453019AA8000",
    "verdict": "host FATAL",
    "verdict_kind": "host_fatal"
+  },
+  "https://github.com/user-attachments/files/35087246/0100453019AA8000-20261119-193939.log": {
+   "error": "unknown",
+   "fps_median": 38.4,
+   "game_build": 131072,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100453019AA8000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35087248/0100453019AA8000-20261119-194121.log": {
+   "error": "unknown",
+   "fps_median": 37.6,
+   "game_build": 131072,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100453019AA8000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35087303/01008DB008C2C000-20261119-205056.log": {
    "error": "crash-game-null",
@@ -4829,6 +5111,83 @@
   "https://github.com/user-attachments/files/35094054/01007EF00011E000-20261119-074646.zip": {
    "failed": "download: HTTP 404"
   },
+  "https://github.com/user-attachments/files/35098511/0100000000010000-20261119-175313.log": {
+   "error": "unknown",
+   "fps_median": 62.2,
+   "game_build": 393216,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100000000010000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35098633/01004D300C5AE000-20261119-195652.log": {
+   "error": "unknown",
+   "fps_median": 5.8,
+   "game_build": 65536,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35098648/01004D300C5AE000-20261119-194504.log": {
+   "error": "unknown",
+   "fps_median": 29.5,
+   "game_build": 65536,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35098650/01004D300C5AE000-20261119-194217.log": {
+   "error": "unknown",
+   "fps_median": 4.0,
+   "game_build": 65536,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35099679/0100453019AA8000-20261119-201009.log": {
+   "error": "unknown",
+   "fps_median": 30.1,
+   "game_build": 131072,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "0100453019AA8000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35102793/01006BB00C6F0000-20261120-012638.log": {
+   "error": "unknown",
+   "fps_median": 35.1,
+   "game_build": 131072,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_v26.3.0-R6",
+   "stage": 8,
+   "title_id": "01006BB00C6F0000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35102857/01008CF01BAAC000-20261119-221518.log.txt": {
+   "error": "unknown",
+   "fps_median": 57.6,
+   "game_build": 196608,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01008CF01BAAC000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35103283/01007EF00011E000-20261119-134408.log": {
    "error": "crash-game-null",
    "fps_median": 62.0,
@@ -4842,6 +5201,17 @@
   },
   "https://github.com/user-attachments/files/35103448/010051F0207B2000-20261119-194647.log": {
    "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35113054/01007EF00011E000-20261119-074646.zip": {
+   "error": "unknown",
+   "fps_median": 40.0,
+   "game_build": 786432,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35113848/01005CA01580E000-20261120-001654.log": {
    "error": "unknown",
@@ -4865,6 +5235,9 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35148491/Pokemon.Shining.Pearl.save.data.-.2026-11-18.17_59.zip": {
+   "failed": "digest exit 2"
+  },
   "https://github.com/user-attachments/files/35157075/01007EF00011E000-20261120-192719.log": {
    "failed": "download: HTTP 404"
   },
@@ -4878,6 +5251,28 @@
    "title_id": "0100BA4026E94000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35160855/01007EF00011E000-20261120-092003.log": {
+   "error": "crash-game-null",
+   "fps_median": 62.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.5",
+   "log_driver": "system",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35160856/01007EF00011E000-20261120-092159.log": {
+   "error": "crash-game-null",
+   "fps_median": 62.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
   },
   "https://github.com/user-attachments/files/35166432/0100A6301214E000-20261120-232053.log": {
    "error": "crash-game",
@@ -4901,6 +5296,17 @@
    "verdict": "host FATAL",
    "verdict_kind": "host_fatal"
   },
+  "https://github.com/user-attachments/files/35181442/0100606026F12000-20261120-234324.txt": {
+   "error": "crash-game-null",
+   "fps_median": 52.4,
+   "game_build": 65536,
+   "log_app_version": "0.1.5",
+   "log_driver": "Stable_Turnip_v2",
+   "stage": 8,
+   "title_id": "0100606026F12000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/35183751/DOC-20261120-WA0001.txt": {
    "error": "unknown",
    "fps_median": 19.6,
@@ -4915,6 +5321,17 @@
   "https://github.com/user-attachments/files/35185461/0100AD80208A8000-20261120-202837.log": {
    "error": "gpu-hang",
    "fps_median": 35.8,
+   "game_build": 917504,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "0100AD80208A8000",
+   "verdict": "driver lost",
+   "verdict_kind": "driver_lost"
+  },
+  "https://github.com/user-attachments/files/35185464/0100AD80208A8000-20261120-203520.log": {
+   "error": "gpu-hang",
+   "fps_median": 29.4,
    "game_build": 917504,
    "log_app_version": "0.1.5",
    "log_driver": "Turnip_27.0.0-R2",
@@ -4944,6 +5361,28 @@
    "title_id": "010035F022078000",
    "verdict": "crashed",
    "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35198721/0100A6301214E000-20261121-111312.log": {
+   "error": "crash-game",
+   "fps_median": 28.6,
+   "game_build": 327680,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100A6301214E000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35199118/new.log.zip": {
+   "error": "unknown",
+   "fps_median": 15.0,
+   "game_build": 65536,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "0100BA4026E94000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35199427/0100DCA0064A6000-20261121-093545.log": {
    "error": "unknown",
@@ -5000,6 +5439,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35202927/010051F0207B2000-20261121-122812.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 262144,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35203097/0100F2C0115B6000-20261121-112553.log": {
    "error": "unknown",
    "fps_median": 19.9,
@@ -5011,8 +5461,52 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35205694/01008DB008C2C000-20261121-092217.log": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 458752,
+   "log_app_version": "0.1.6",
+   "log_driver": "710_720_722_v4.4-exp",
+   "stage": 6,
+   "title_id": "01008DB008C2C000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35208775/0100A0F00DA68000-20261121-002415.log": {
+   "error": "unknown",
+   "fps_median": 60.1,
+   "game_build": 524288,
+   "log_app_version": "0.1.5",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "0100A0F00DA68000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35210063/0100DCA0064A6000-20261121-094906.log.zip": {
+   "error": "unknown",
+   "fps_median": 54.0,
+   "game_build": 327680,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_v26.3.0-R6",
+   "stage": 8,
+   "title_id": "0100DCA0064A6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35211378/DOC-20261121-WA0104.zip": {
    "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35212407/DOC-20261121-WA0003.txt": {
+   "error": "unknown",
+   "fps_median": 28.9,
+   "game_build": 262144,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35213524/0100F2C0115B6000-20261121-064858.log": {
    "error": "unknown",
@@ -5046,6 +5540,9 @@
    "title_id": "010051F0207B2000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35219096/build_log_0100152000022000_20261121_210447_da6acdca1d874ed89331f2c5353e66e3.zip": {
+   "failed": "not a run log"
   },
   "https://github.com/user-attachments/files/35219660/0100F43008C44000-20261121-174126.log": {
    "error": "unknown",
@@ -5113,6 +5610,78 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35223667/0100DCA0064A6000-20261121-221731.log": {
+   "error": "unknown",
+   "fps_median": 102.3,
+   "game_build": 327680,
+   "log_app_version": "0.1.6",
+   "log_driver": "Balemuni_Apex_v2_ULTIMATE_SD_8_Gen_2_Adreno_6xx_7xx_8xx_Android_",
+   "stage": 8,
+   "title_id": "0100DCA0064A6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35224124/DOC-20261121-WA0284.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35224125/DOC-20261121-WA0285.txt": {
+   "error": "unknown",
+   "fps_median": 30.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.3",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35224126/DOC-20261121-WA0289.txt": {
+   "error": "unknown",
+   "fps_median": 29.5,
+   "game_build": 1114112,
+   "log_app_version": "0.1.3",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35224127/DOC-20261121-WA0297.txt": {
+   "error": "unknown",
+   "fps_median": 21.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.3",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35224128/DOC-20261121-WA0296.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35224393/DOC-20261121-WA0032.txt": {
+   "error": "unknown",
+   "fps_median": 19.1,
+   "game_build": 262144,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35224485/DOC-20261121-WA0416.txt": {
+   "error": "unknown",
+   "fps_median": 59.1,
+   "game_build": 1507328,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100152000022000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35224666/0100C49025D3E000-20261122-100258.log": {
    "error": "not-supported",
    "fps_median": null,
@@ -5124,6 +5693,61 @@
    "verdict": "host FATAL",
    "verdict_kind": "host_fatal"
   },
+  "https://github.com/user-attachments/files/35225394/DOC-20261121-WA0032.3.txt": {
+   "error": "unknown",
+   "fps_median": 19.1,
+   "game_build": 262144,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35225409/DOC-20261122-WA0002.txt": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 262144,
+   "log_app_version": "0.1.6",
+   "log_driver": "system",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35226534/0100000000010000-20261122-084759.log": {
+   "error": "crash-driver",
+   "fps_median": null,
+   "game_build": 393216,
+   "log_app_version": "0.1.6",
+   "log_driver": "PanVK_faux123_v1.1.8",
+   "stage": 4,
+   "title_id": "0100000000010000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35228824/DOC-20261122-WA0005.txt": {
+   "error": "unknown",
+   "fps_median": 21.2,
+   "game_build": 262144,
+   "log_app_version": "0.1.6",
+   "log_driver": "Mesa_Turnip_v27.0.0-20261122",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35228825/DOC-20261122-WA0003.txt": {
+   "error": "unknown",
+   "fps_median": 20.0,
+   "game_build": 262144,
+   "log_app_version": "0.1.6",
+   "log_driver": "Mesa_Turnip_v27.0.0-20261122",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35229610/01001F5010DFA000-arceus-freeze-logs.zip": {
    "error": "unknown",
    "fps_median": 60.1,
@@ -5132,6 +5756,34 @@
    "log_driver": "Turnip_Gen8_V39",
    "stage": 8,
    "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35231812/bug.report.zip": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35231841/DOC-20261122-WA0021.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35231842/DOC-20261122-WA0022.txt": {
+   "error": "unknown",
+   "fps_median": 30.6,
+   "game_build": 1114112,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_27.0.0-R2-Oneui",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35232019/0100000000010000-20261122-145550.log": {
+   "error": "unknown",
+   "fps_median": 53.5,
+   "game_build": 393216,
+   "log_app_version": "0.1.6",
+   "log_driver": "PanVK_faux123_v1.1.8",
+   "stage": 8,
+   "title_id": "0100000000010000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -5146,6 +5798,9 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35233259/reportbug.zip": {
+   "failed": "not a run log"
+  },
   "https://github.com/user-attachments/files/35233682/01008F6008C5E000-20261122-142005.log": {
    "error": "unknown",
    "fps_median": 29.9,
@@ -5154,6 +5809,17 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "01008F6008C5E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35234285/01006BB00C6F0000-20261122-204919.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 131072,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_v26.3.0-R6",
+   "stage": 8,
+   "title_id": "01006BB00C6F0000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -5212,8 +5878,40 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35244806/01008CF01BAAC000-20261122-115845.log": {
+   "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35244808/01008CF01BAAC000-20261122-103241.log": {
+   "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35244811/01007EF00011E000-20261122-155738.log": {
+   "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35244816/01007EF00011E000-20261122-160023.log": {
+   "failed": "download: HTTP 404"
+  },
   "https://github.com/user-attachments/files/35244820/01007EF00011E000-20261122-155545.log": {
    "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35244821/01008CF01BAAC000-20261117-142628.log": {
+   "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35244824/0100BA4026E94000-20261122-123050.log": {
+   "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35244825/01008CF01BAAC000-20261117-144235.log": {
+   "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35245304/log.txt": {
+   "error": "unknown",
+   "fps_median": 57.6,
+   "game_build": 0,
+   "log_app_version": "0.1.6",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "0100B8E016F76000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35246309/01002B00111A2000-20261122-224537.zip": {
    "error": "unknown",
@@ -5225,6 +5923,17 @@
    "title_id": "01002B00111A2000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35247096/01001F5010DFA000-20261123-072034.log": {
+   "error": "crash-game-null",
+   "fps_median": 59.8,
+   "game_build": 262144,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
   },
   "https://github.com/user-attachments/files/35247789/01002B00111A2000-20261123-010401.zip": {
    "error": "unknown",
@@ -5270,6 +5979,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35251928/01006BB00C6F0000-20261123-093322.log": {
+   "error": "unknown",
+   "fps_median": 49.4,
+   "game_build": 131072,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_v26.3.0-R6",
+   "stage": 8,
+   "title_id": "01006BB00C6F0000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35252859/0100DCA0064A6000-20261123-102415.log": {
    "error": "unknown",
    "fps_median": 50.7,
@@ -5303,6 +6023,28 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35265077/01007EF00011E000-20261123-131235.log": {
+   "error": "crash-game",
+   "fps_median": 59.9,
+   "game_build": 1114112,
+   "log_app_version": "0.1.7",
+   "log_driver": "RADV_Xclipse_Mesa_26.2.3-5e7f0c2_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35265239/01008CF01BAAC000-20261122-230048.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 196608,
+   "log_app_version": "0.1.6",
+   "log_driver": "Mainline_Turnip_v32",
+   "stage": 8,
+   "title_id": "01008CF01BAAC000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35266195/01005CA01580E000-20261123-145716.log": {
    "error": "unknown",
    "fps_median": 30.0,
@@ -5311,6 +6053,17 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "01005CA01580E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35268086/odyssey-0.1.7-retest-logs.zip": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 393216,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 4,
+   "title_id": "0100000000010000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -5369,6 +6122,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35281279/010051F0207B2000-20261123-221227.log": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 262144,
+   "log_app_version": "0.1.7",
+   "log_driver": "FourFectVK-G57-v0.1.0-test9",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35281280/010051F0207B2000-20261123-212756.log": {
    "error": "unknown",
    "fps_median": null,
@@ -5424,6 +6188,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35297375/0.zip": {
+   "error": "gpu-hang",
+   "fps_median": 59.7,
+   "game_build": 327680,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01002B00111A2000",
+   "verdict": "driver lost",
+   "verdict_kind": "driver_lost"
+  },
   "https://github.com/user-attachments/files/35297857/DOC-20261123-WA0007.txt": {
    "error": "unknown",
    "fps_median": 30.0,
@@ -5446,6 +6221,9 @@
    "verdict": "driver lost",
    "verdict_kind": "driver_lost"
   },
+  "https://github.com/user-attachments/files/35303103/Log.Violet.Peanut.zip": {
+   "failed": "digest exit 2"
+  },
   "https://github.com/user-attachments/files/35304493/0100F2C0115B6000-20261124-080026.log": {
    "error": "unknown",
    "fps_median": 60.0,
@@ -5454,6 +6232,28 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "0100F2C0115B6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35305906/0100F43008C44000-20261123-125616.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 393216,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_Duo_v5.1",
+   "stage": 8,
+   "title_id": "0100F43008C44000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35306828/01007EF00011E000-20261123-224202.log": {
+   "error": "unknown",
+   "fps_median": 30.9,
+   "game_build": 1114112,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -5469,6 +6269,9 @@
    "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35317721/01007EF00011E000-20261123-203623.zip": {
+   "failed": "digest exit 2"
+  },
+  "https://github.com/user-attachments/files/35317742/20261123-210119.zip": {
    "failed": "digest exit 2"
   },
   "https://github.com/user-attachments/files/35322493/crashlog.zip": {
@@ -5504,6 +6307,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35327078/0100F2C0115B6000-20261124-170825.log": {
+   "error": "unknown",
+   "fps_median": 29.9,
+   "game_build": 720896,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_v27.0.0-R1",
+   "stage": 8,
+   "title_id": "0100F2C0115B6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35329491/010062E01FE0C000-20261124-185053.log.txt": {
    "error": "unknown",
    "fps_median": 28.8,
@@ -5512,6 +6326,17 @@
    "log_driver": "710_720_722_v4.6",
    "stage": 8,
    "title_id": "010062E01FE0C000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35331585/0100000000010000-20261124-091357.log": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 393216,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 4,
+   "title_id": "0100000000010000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -5548,6 +6373,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35357529/0100606026F12000-20261124-171630.log": {
+   "error": "unknown",
+   "fps_median": 55.8,
+   "game_build": 65536,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_v27.0.0-R3",
+   "stage": 8,
+   "title_id": "0100606026F12000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35369702/0100F7E00C70E000-20261124-215732.log": {
    "error": "unknown",
    "fps_median": 60.1,
@@ -5578,6 +6414,17 @@
    "log_driver": "Turnip_Gen8_V39",
    "stage": 8,
    "title_id": "0100F7E00C70E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35377995/01007EF00011E000-20261124-160701.zip": {
+   "error": "unknown",
+   "fps_median": 40.0,
+   "game_build": 786432,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -5616,6 +6463,17 @@
    "title_id": "0100B8E016F76000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35379139/01007EF00011E000-20261124-170010.log": {
+   "error": "crash-game-null",
+   "fps_median": 62.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
   },
   "https://github.com/user-attachments/files/35379596/010003F003A34000-lsfg-thor-logs.zip": {
    "error": "unknown",
@@ -5661,6 +6519,17 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35385434/0100F2C0115B6000-20261125-091038.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 720896,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100F2C0115B6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35387131/010015100B514000-20261124-171254.log-1.txt": {
    "error": "unknown",
    "fps_median": 60.8,
@@ -5694,8 +6563,61 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35388948/nxnative.log.0100606026F12000-20261125-090752.log.txt": {
+   "error": "unknown",
+   "fps_median": 44.4,
+   "game_build": 65536,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100606026F12000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35389097/pack.log": {
    "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35389098/rewrite.log": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35389099/shaders.log": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35389100/split.log": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35389981/01006BB00C6F0000-20261125-092046.log": {
+   "error": "unknown",
+   "fps_median": 57.9,
+   "game_build": 131072,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_v26.3.0-R6",
+   "stage": 8,
+   "title_id": "01006BB00C6F0000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35390522/01007EF00011E000-20261124-235706.zip": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35390569/01002B00111A2000-20261124-233327.zip": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 327680,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01002B00111A2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35391461/01002B00111A2000-20261124-220635.zip": {
    "error": "unknown",
@@ -5763,6 +6685,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35394610/0100F7E00C70E000-20261125-125905.zip": {
+   "error": "unknown",
+   "fps_median": 39.7,
+   "game_build": 327680,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V38",
+   "stage": 8,
+   "title_id": "0100F7E00C70E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35395648/010018E011D92000-20261124-212340.log": {
    "error": "unknown",
    "fps_median": 49.4,
@@ -5771,6 +6704,39 @@
    "log_driver": "Turnip_Adreno_Driver_T26_Mr_Purple_666_",
    "stage": 8,
    "title_id": "010018E011D92000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35397805/0100152000022000-20261125-065357.log": {
+   "error": "unknown",
+   "fps_median": 59.4,
+   "game_build": 1507328,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "0100152000022000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35401054/Stray_logs.zip": {
+   "error": "crash-game-null",
+   "fps_median": null,
+   "game_build": 0,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 6,
+   "title_id": "010075101EF84000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35407230/010062E01FE0C000-20261125-104052.log": {
+   "error": "unknown",
+   "fps_median": 59.4,
+   "game_build": 262144,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "010062E01FE0C000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -5796,6 +6762,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35412353/010093801237C000-20261123-200811.log": {
+   "error": "unknown",
+   "fps_median": 47.0,
+   "game_build": 327680,
+   "log_app_version": "0.1.7",
+   "log_driver": "Turnip_faux123_1.2.10",
+   "stage": 8,
+   "title_id": "010093801237C000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35413505/010075101EF84000-20261125-201410.log": {
    "error": "crash-game-null",
    "fps_median": null,
@@ -5807,8 +6784,44 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35415345/01007EF00011E000-20261125-082741.2.log": {
+   "error": "crash-game-null",
+   "fps_median": 62.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/35416147/0100F2C0115B6000-20261125-214254.zip": {
    "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35419190/log.zip": {
+   "error": "crash-game-null",
+   "fps_median": null,
+   "game_build": 393216,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100F43008C44000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35419665/010035F022078000-20261125-123328.log": {
+   "error": "unknown",
+   "fps_median": 56.1,
+   "game_build": 0,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "010035F022078000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35420820/sm.rpg.save.data.zip": {
+   "failed": "digest exit 2"
   },
   "https://github.com/user-attachments/files/35422787/0100606026F12000-20261125-234741.log": {
    "error": "gpu-hang",
@@ -5829,6 +6842,75 @@
    "log_driver": "Turnip_27.0.0-R2",
    "stage": 8,
    "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35424401/01007EF00011E000-20261125-161714.log.txt": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35424527/01006BB00C6F0000-20261125-231057.log": {
+   "error": "unknown",
+   "fps_median": 58.3,
+   "game_build": 131072,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01006BB00C6F0000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35427593/010099A00BC1E000.zip": {
+   "failed": "digest exit 2"
+  },
+  "https://github.com/user-attachments/files/35431910/issue-758-logs.zip": {
+   "error": "unknown",
+   "fps_median": 59.4,
+   "game_build": 393216,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100000000010000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35432833/0100152000022000-20261125-202610.log": {
+   "error": "unknown",
+   "fps_median": 59.3,
+   "game_build": 1507328,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "0100152000022000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35438680/Battles.Not.Working.log.zip": {
+   "error": "unknown",
+   "fps_median": 28.4,
+   "game_build": 786432,
+   "log_app_version": "0.1.8",
+   "log_driver": "RADV_Xclipse_test_Mesa_27.0.0-devel-e9d9c28_t23_",
+   "stage": 8,
+   "title_id": "01008F6008C5E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35438686/Battles.Working.Log.zip": {
+   "error": "unknown",
+   "fps_median": 29.9,
+   "game_build": 786432,
+   "log_app_version": "0.1.8",
+   "log_driver": "RADV_Xclipse_test_Mesa_27.0.0-devel-e9d9c28_t23_",
+   "stage": 8,
+   "title_id": "01008F6008C5E000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -5865,6 +6947,27 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35442190/logcat.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35442191/summary.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35442195/01004D300C5AE000.log": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35442203/split.log": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35442204/pack.log": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35442205/rewrite.log": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35442206/shaders.log": {
+   "failed": "not a run log"
+  },
   "https://github.com/user-attachments/files/35443609/0100F7E00C70E000-20261126-090236.zip": {
    "error": "unknown",
    "fps_median": 47.1,
@@ -5898,7 +7001,51 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35448439/0100F2C0115B6000-20261125-223358.log": {
+   "error": "gpu-hang",
+   "fps_median": 30.0,
+   "game_build": 720896,
+   "log_app_version": "0.1.8",
+   "log_driver": "710_720_722_v4.6.3-unified",
+   "stage": 8,
+   "title_id": "0100F2C0115B6000",
+   "verdict": "driver lost",
+   "verdict_kind": "driver_lost"
+  },
+  "https://github.com/user-attachments/files/35448473/0100F2C0115B6000-20261125-223535.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 720896,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Duo_v5.1",
+   "stage": 8,
+   "title_id": "0100F2C0115B6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35448782/01007EF00011E000-20261126-105629.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35450791/0100B8E016F76000-20261126-152441.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 131072,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V37",
+   "stage": 8,
+   "title_id": "0100B8E016F76000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35453035/01007EF00011E000-20261126-135018.log": {
    "error": "unknown",
    "fps_median": 30.0,
    "game_build": 1114112,
@@ -5920,6 +7067,28 @@
    "verdict": "driver lost",
    "verdict_kind": "driver_lost"
   },
+  "https://github.com/user-attachments/files/35459516/01007EF00011E000-20261126-021035.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_faux123_1.2.10",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35460006/0100F43008C44000-20261126-164458.log": {
+   "error": "crash-game-null",
+   "fps_median": null,
+   "game_build": 393216,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "0100F43008C44000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/35461189/01007EF00011E000-20261126-061500.log": {
    "error": "unknown",
    "fps_median": 30.0,
@@ -5928,6 +7097,17 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35461378/010051F0207B2000-20261126-191642.log.txt": {
+   "error": "unknown",
+   "fps_median": 30.2,
+   "game_build": 262144,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_v27.0.0-R3",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -5964,6 +7144,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35466550/game.log": {
+   "error": "unknown",
+   "fps_median": 59.7,
+   "game_build": 196608,
+   "log_app_version": "",
+   "log_driver": "system",
+   "stage": 8,
+   "title_id": "01004AB00A260000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35468926/0100B8E016F76000-20261126-110411.log": {
    "error": "unknown",
    "fps_median": 21.2,
@@ -5983,6 +7174,17 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "0100F43008C44000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35474675/0100B8E016F76000-20261126-232345.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 131072,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V37",
+   "stage": 8,
+   "title_id": "0100B8E016F76000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -6019,6 +7221,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35478567/01008CF01BAAC000-20261127-002211.log": {
+   "error": "unknown",
+   "fps_median": 34.8,
+   "game_build": 196608,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01008CF01BAAC000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35482741/01007EF00011E000-20261126-021035.log": {
    "error": "unknown",
    "fps_median": 30.0,
@@ -6027,6 +7240,17 @@
    "log_driver": "Turnip_faux123_1.2.10",
    "stage": 8,
    "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35483267/0100606026F12000-20261126-144356.log": {
+   "error": "unknown",
+   "fps_median": 59.9,
+   "game_build": 65536,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V38",
+   "stage": 8,
+   "title_id": "0100606026F12000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -6051,6 +7275,28 @@
    "title_id": "0100BC0018138000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35493831/010018E011D92000-20261126-205548.log": {
+   "error": "crash-game-null",
+   "fps_median": 59.1,
+   "game_build": 393216,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "010018E011D92000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35493883/010018E011D92000-20261126-211557.log": {
+   "error": "crash-game-null",
+   "fps_median": 33.4,
+   "game_build": 393216,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "010018E011D92000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
   },
   "https://github.com/user-attachments/files/35494290/orca_share_media1795749387459_7531918838819990300.txt": {
    "error": "unknown",
@@ -6085,6 +7331,83 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35501287/0100ABF008968000-20261125-205720.log.txt": {
+   "error": "crash-game-null",
+   "fps_median": 30.2,
+   "game_build": 458752,
+   "log_app_version": "0.1.8",
+   "log_driver": "886.6",
+   "stage": 8,
+   "title_id": "0100ABF008968000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35501288/0100ABF008968000-20261127-152501.log.txt": {
+   "error": "crash-game-jump",
+   "fps_median": 30.2,
+   "game_build": 458752,
+   "log_app_version": "0.1.9",
+   "log_driver": "710_720_722_v4.7-sw",
+   "stage": 8,
+   "title_id": "0100ABF008968000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35501289/0100ABF008968000-20261127-152501.log.1.txt": {
+   "error": "crash-game-jump",
+   "fps_median": 30.2,
+   "game_build": 458752,
+   "log_app_version": "0.1.9",
+   "log_driver": "710_720_722_v4.7-sw",
+   "stage": 8,
+   "title_id": "0100ABF008968000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35501658/kirby_30fps.log": {
+   "error": "unknown",
+   "fps_median": 30.2,
+   "game_build": 65536,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35501660/kirby_40fps.log": {
+   "error": "unknown",
+   "fps_median": 39.7,
+   "game_build": 65536,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35503774/01007EF00011E000-20261127-135701.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35508502/01007EF00011E000-20261127-112455.log": {
+   "error": "unknown",
+   "fps_median": 45.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_v27.0.0-R3",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35509344/0100000000010000-20261127-132830.zip": {
    "error": "unknown",
    "fps_median": 60.0,
@@ -6096,12 +7419,67 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35509368/01007EF00011E000-20261127-133938.zip": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "WN-Turnip-1.19-p_Axxx",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35513806/01001F5010DFA000-20261127-063741.log": {
+   "error": "unknown",
+   "fps_median": 32.0,
+   "game_build": 262144,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35513807/01001F5010DFA000-20261127-063603.log": {
+   "error": "unknown",
+   "fps_median": 32.1,
+   "game_build": 262144,
+   "log_app_version": "0.1.9",
+   "log_driver": "891.14",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35513808/01001F5010DFA000-20261127-063446.log": {
    "error": "unknown",
    "fps_median": 30.7,
    "game_build": 262144,
    "log_app_version": "0.1.9",
    "log_driver": "891.14",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35513809/01001F5010DFA000-20261127-063827.log": {
+   "error": "unknown",
+   "fps_median": 30.7,
+   "game_build": 262144,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35513810/01001F5010DFA000-20261127-064115.log": {
+   "error": "unknown",
+   "fps_median": 19.4,
+   "game_build": 262144,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39-patched",
    "stage": 8,
    "title_id": "01001F5010DFA000",
    "verdict": "log cut short",
@@ -6129,6 +7507,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35516949/0100BC0018138000-20261127-092254.log": {
+   "error": "unknown",
+   "fps_median": 59.9,
+   "game_build": 65536,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_v26.3.0-R6",
+   "stage": 8,
+   "title_id": "0100BC0018138000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35521031/0100C49025D3E000-20261127-101645.zip": {
    "error": "gpu-hang",
    "fps_median": 30.0,
@@ -6139,6 +7528,28 @@
    "title_id": "0100C49025D3E000",
    "verdict": "driver lost",
    "verdict_kind": "driver_lost"
+  },
+  "https://github.com/user-attachments/files/35521234/logs-pokemon-donjon-mystere.zip": {
+   "error": "crash-cpu",
+   "fps_median": 29.8,
+   "game_build": 0,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01003D200BAA2000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35521349/logs-advance-wars.zip": {
+   "error": "crash-game-null",
+   "fps_median": 59.5,
+   "game_build": 0,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100300012F2A000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
   },
   "https://github.com/user-attachments/files/35528125/0100F7E00C70E000-20261128-015313.zip": {
    "error": "unknown",
@@ -6162,12 +7573,45 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35531262/01006F600FFC8000-20261127-180108.zip": {
+   "error": "unknown",
+   "fps_median": 56.5,
+   "game_build": 65536,
+   "log_app_version": "0.1.9",
+   "log_driver": "Stable_Turnip_v2",
+   "stage": 8,
+   "title_id": "01006F600FFC8000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35535166/01007EF00011E000-20261127-204036.log": {
    "error": "unknown",
    "fps_median": 30.8,
    "game_build": 1114112,
    "log_app_version": "0.1.9",
    "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35535167/01007EF00011E000-20261127-205452.log": {
+   "error": "unknown",
+   "fps_median": 30.8,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35535168/01007EF00011E000-20261127-210103.log": {
+   "error": "unknown",
+   "fps_median": 31.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39",
    "stage": 8,
    "title_id": "01007EF00011E000",
    "verdict": "log cut short",
@@ -6206,6 +7650,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35537526/0100C49025D3E000-20261128-004452.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 458752,
+   "log_app_version": "0.1.9",
+   "log_driver": "Mesa_Turnip_v27.0.0-20261127-r2-A8xx",
+   "stage": 8,
+   "title_id": "0100C49025D3E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35537624/0100000011D90000-20261127-213253.log": {
    "error": "unknown",
    "fps_median": 59.0,
@@ -6214,6 +7669,50 @@
    "log_driver": "Turnip_Gen8_V39",
    "stage": 8,
    "title_id": "0100000011D90000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35537799/01005CA01580E000-20261128-091500.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 65536,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "01005CA01580E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35538478/0100ABF008968000-20261128-113430.log.txt": {
+   "error": "crash-game-jump",
+   "fps_median": 30.2,
+   "game_build": 458752,
+   "log_app_version": "0.1.9",
+   "log_driver": "710_720_722_v4.7-sw",
+   "stage": 8,
+   "title_id": "0100ABF008968000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35538723/01007EF00011E000-20261127-221119.zip": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "WN-Turnip-1.19-p_Axxx",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35538726/01002B00111A2000-20261127-124317.zip": {
+   "error": "unknown",
+   "fps_median": 29.9,
+   "game_build": 327680,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_27.0.0-R2-Oneui",
+   "stage": 8,
+   "title_id": "01002B00111A2000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -6294,6 +7793,17 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35549985/010051F0207B2000-20261127-212452.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 262144,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35550078/010051F0207B2000-20261127-212452.log": {
    "error": "unknown",
    "fps_median": 30.0,
@@ -6307,6 +7817,61 @@
   },
   "https://github.com/user-attachments/files/35551280/0100ABF008968000-20261128-081407.log.zip": {
    "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35551400/0100ABF008968000-20261128-081407.log.zip": {
+   "error": "unknown",
+   "fps_median": 30.1,
+   "game_build": 458752,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "0100ABF008968000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35553176/botw-log-20261128-184015.zip": {
+   "error": "unknown",
+   "fps_median": 43.6,
+   "game_build": 786432,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35555112/01007EF00011E000-20261128-173706.log": {
+   "error": "unknown",
+   "fps_median": 52.7,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35555886/0100B8E016F76000-20261129-021548.log": {
+   "error": "unknown",
+   "fps_median": 30.2,
+   "game_build": 131072,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_faux123_1.2.10",
+   "stage": 8,
+   "title_id": "0100B8E016F76000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35558863/0100606026F12000-20261128-230925.log": {
+   "error": "unknown",
+   "fps_median": 59.9,
+   "game_build": 65536,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "0100606026F12000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35558896/010028600EBDA000-20261128-182504.log": {
    "error": "unknown",
@@ -6363,6 +7928,39 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35570587/0100187003A36000-20261129-085516.log": {
+   "error": "unknown",
+   "fps_median": 29.8,
+   "game_build": 131072,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100187003A36000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35571731/01002B00111A2000-20261129-154427.zip": {
+   "error": "gpu-hang",
+   "fps_median": 59.7,
+   "game_build": 327680,
+   "log_app_version": "0.1.9",
+   "log_driver": "WN-Turnip-1.19-p_Axxx",
+   "stage": 8,
+   "title_id": "01002B00111A2000",
+   "verdict": "driver lost",
+   "verdict_kind": "driver_lost"
+  },
+  "https://github.com/user-attachments/files/35572167/0100ABF008968000-20261129-210853.log.txt": {
+   "error": "crash-game-null",
+   "fps_median": 30.0,
+   "game_build": 458752,
+   "log_app_version": "0.1.9",
+   "log_driver": "710_720_722_v4.7-sw",
+   "stage": 8,
+   "title_id": "0100ABF008968000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/35572170/0100ABF008968000-20261129-211056.log.txt": {
    "error": "crash-game-null",
    "fps_median": 30.2,
@@ -6374,6 +7972,28 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35572277/01007EF00011E000-20261129-100734.log": {
+   "error": "unknown",
+   "fps_median": 29.9,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Duo_v5.1",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35572312/01007EF00011E000-20261129-101057.log": {
+   "error": "unknown",
+   "fps_median": 29.9,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_faux123_1.2.10",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35572320/010051C0134F8000-20261129-091251.zip": {
    "error": "unknown",
    "fps_median": 29.8,
@@ -6384,6 +8004,17 @@
    "title_id": "010051C0134F8000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35572838/010065301A2E0000-20261129-191715.log": {
+   "error": "gpu-hang",
+   "fps_median": 2.8,
+   "game_build": 196608,
+   "log_app_version": "0.1.9",
+   "log_driver": "Mesa_Turnip_driver_v26.0.0_-_R8",
+   "stage": 8,
+   "title_id": "010065301A2E0000",
+   "verdict": "driver lost",
+   "verdict_kind": "driver_lost"
   },
   "https://github.com/user-attachments/files/35575090/0100453019AA8000-20261129-161343.log": {
    "error": "crash-game-null",
@@ -6418,6 +8049,9 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35579675/selftest-20261129-191424.log": {
+   "failed": "not a run log"
+  },
   "https://github.com/user-attachments/files/35582960/01006B601380E000-20261129-123925.log": {
    "error": "unknown",
    "fps_median": 62.3,
@@ -6429,6 +8063,42 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35583463/010018E011D92000-20261129-125716.log": {
+   "error": "crash-game-null",
+   "fps_median": 34.7,
+   "game_build": 393216,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T23_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010018E011D92000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35583468/010018E011D92000-20261124-212340.log": {
+   "error": "unknown",
+   "fps_median": 49.4,
+   "game_build": 393216,
+   "log_app_version": "0.1.8",
+   "log_driver": "Turnip_Adreno_Driver_T26_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010018E011D92000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35583469/010018E011D92000-20261129-125443.log": {
+   "error": "crash-game-null",
+   "fps_median": 25.5,
+   "game_build": 393216,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T23_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010018E011D92000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35584425/log.txt": {
+   "failed": "not a run log"
+  },
   "https://github.com/user-attachments/files/35585429/0100F2C0115B6000-20261129-235112.log": {
    "error": "unknown",
    "fps_median": 60.0,
@@ -6437,6 +8107,28 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "0100F2C0115B6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35586616/010051F0207B2000-20261129-185608.log": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 262144,
+   "log_app_version": "0.1.9",
+   "log_driver": "system",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35586629/010051F0207B2000-20261129-190204.log": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 262144,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 4,
+   "title_id": "010051F0207B2000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -6462,6 +8154,28 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35591915/01001F5010DFA000-20261129-215841.zip": {
+   "error": "unknown",
+   "fps_median": 61.9,
+   "game_build": 262144,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35597147/010055D009F78000-20261130-140154.log.txt": {
+   "error": "unknown",
+   "fps_median": 29.8,
+   "game_build": 327680,
+   "log_app_version": "0.1.9",
+   "log_driver": "PanVK_faux123_v1.1.9",
+   "stage": 8,
+   "title_id": "010055D009F78000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35597348/010055D009F78000-20261130-140154.log.txt": {
    "error": "unknown",
    "fps_median": 29.8,
@@ -6472,6 +8186,17 @@
    "title_id": "010055D009F78000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35601021/0100F43008C44000-20261130-052021.log": {
+   "error": "game-abort",
+   "fps_median": 59.0,
+   "game_build": 393216,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T26_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100F43008C44000",
+   "verdict": "host FATAL",
+   "verdict_kind": "host_fatal"
   },
   "https://github.com/user-attachments/files/35642752/0100ABF008968000-20261130-154504.log": {
    "error": "unknown",
@@ -6506,6 +8231,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35654093/010093801237C000-20261130-213618.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 327680,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010093801237C000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35654252/010093801237C000-20261130-213618.log": {
    "error": "unknown",
    "fps_median": 60.0,
@@ -6525,6 +8261,17 @@
    "log_driver": "Turnip_Adreno_Driver_T29_Mr_Purple_666_",
    "stage": 8,
    "title_id": "0100F43008C44000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35664855/010035F022078000-20261201-004658.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 0,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010035F022078000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -6561,6 +8308,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35687136/0100606026F12000-20261201-221718.log.txt": {
+   "error": "unknown",
+   "fps_median": 19.2,
+   "game_build": 65536,
+   "log_app_version": "0.1.9",
+   "log_driver": "710_720_722_v4.7-sw",
+   "stage": 8,
+   "title_id": "0100606026F12000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35693731/0100F43008C44000-20261201-063228.log": {
    "error": "unknown",
    "fps_median": 30.0,
@@ -6582,6 +8340,17 @@
    "title_id": "0100ABF008968000",
    "verdict": "crashed",
    "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35704786/010035F022078000-20261202-023419.log": {
+   "error": "gpu-hang",
+   "fps_median": 5.4,
+   "game_build": 327680,
+   "log_app_version": "0.1.10-mali-beta1",
+   "log_driver": "PanVK_faux123_v1.1.9",
+   "stage": 8,
+   "title_id": "010035F022078000",
+   "verdict": "driver lost",
+   "verdict_kind": "driver_lost"
   },
   "https://github.com/user-attachments/files/35710376/01002B00111A2000-20261201-130235.log": {
    "error": "gpu-hang",
@@ -6616,6 +8385,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35711494/01008CF01BAAC000-20261201-171554.zip": {
+   "error": "unknown",
+   "fps_median": 48.7,
+   "game_build": 196608,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T26_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01008CF01BAAC000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35712535/01009720213B0000-20261201-190340.log": {
    "error": "unknown",
    "fps_median": 25.5,
@@ -6624,6 +8404,17 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "01009720213B0000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35712794/01007EF00011E000-20261201-162906.log": {
+   "error": "unknown",
+   "fps_median": 59.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -6638,6 +8429,28 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35720222/0100F2C0115B6000-20261202-110030.log": {
+   "error": "unknown",
+   "fps_median": 60.2,
+   "game_build": 720896,
+   "log_app_version": "0.1.10",
+   "log_driver": "system",
+   "stage": 8,
+   "title_id": "0100F2C0115B6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35720223/0100F2C0115B6000-20261128-173944.log": {
+   "error": "unknown",
+   "fps_median": 60.2,
+   "game_build": 720896,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100F2C0115B6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35720468/01007EF00011E000-20261202-110003.log": {
    "error": "unknown",
    "fps_median": 45.0,
@@ -6646,6 +8459,39 @@
    "log_driver": "Turnip_Gen8_V39",
    "stage": 8,
    "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35720942/01001F5010DFA000-20261201-232134.log": {
+   "error": "unknown",
+   "fps_median": 58.9,
+   "game_build": 262144,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Gen8_V38",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35720947/01001F5010DFA000-20261201-232818.log": {
+   "error": "unknown",
+   "fps_median": 61.6,
+   "game_build": 262144,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Gen8_V38",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35728358/0100000011D90000-20261202-021028.log": {
+   "error": "unknown",
+   "fps_median": 59.0,
+   "game_build": 393216,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "0100000011D90000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -6671,8 +8517,33 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35729270/01002C9022770000-20261202-151741.log.txt": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 458752,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01002C9022770000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35730401/panvk_memtrack_dev.nxnative.android.peanuts_game_20261202-104530.txt": {
    "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35730436/panvk_display_dev.nxnative.android.peanuts_game_20261202-104500.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35734977/01007EF00011E000-20261201-115226.log.zip": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.9",
+   "log_driver": "Turnip_Adreno_Driver_25.1.0-devel-Unified_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35736443/01006BB00C6F0000-20261202-180611.zip": {
    "error": "unknown",
@@ -6707,6 +8578,17 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35741883/010057D006492000-20261202-201237.log.txt": {
+   "error": "unknown",
+   "fps_median": 47.7,
+   "game_build": 327680,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010057D006492000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35744452/0100000011D90000-20261202-070633.log": {
    "error": "unknown",
    "fps_median": 30.2,
@@ -6726,6 +8608,60 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "0100AD80208A8000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35748321/Archive.zip": {
+   "error": "unknown",
+   "fps_median": 47.5,
+   "game_build": 327680,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010093801237C000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35748395/A_default_01_before.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35748414/A_default_02_after_save.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35748423/A_default_03_after_stop.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35748439/A_default_timeline.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35748448/A_default_game.log": {
+   "error": "unknown",
+   "fps_median": 60.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35748456/A_default_save_events.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35748475/B_custom_01_before.txt": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35750129/Peanuts.Native.build.log_.Pokemon.Legends_.Z-A.zip": {
+   "failed": "not a run log"
+  },
+  "https://github.com/user-attachments/files/35750132/nxnative.log.0100F43008C44000-20261202-150749.log": {
+   "error": "unknown",
+   "fps_median": 51.5,
+   "game_build": 393216,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100F43008C44000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -6762,6 +8698,17 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35757008/01001F5010DFA000-20261202-175258.zip": {
+   "error": "unknown",
+   "fps_median": 59.5,
+   "game_build": 262144,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35757079/01001F5010DFA000-20261202-145054.log.txt": {
    "error": "unknown",
    "fps_median": 30.0,
@@ -6797,6 +8744,39 @@
   },
   "https://github.com/user-attachments/files/35762664/nxnative.log.01007EF00011E000-20261202-140300.log.zip": {
    "failed": "digest exit 2"
+  },
+  "https://github.com/user-attachments/files/35764980/010055D009F78000-20261202-165043.log": {
+   "error": "unknown",
+   "fps_median": 20.0,
+   "game_build": 327680,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010055D009F78000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35767956/01001F5010DFA000-20261202-133349.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 262144,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35770035/01007EF00011E000-20261203-065513.log": {
+   "error": "unknown",
+   "fps_median": 30.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_v27.0.0-R3",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35770169/01007EF00011E000-20261203-065513.log": {
    "error": "unknown",
@@ -6842,6 +8822,17 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35791343/0100F2C0115B6000-20261203-120358.log.zip": {
+   "error": "crash-game-null",
+   "fps_median": 61.2,
+   "game_build": 720896,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100F2C0115B6000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/35791694/010074F013262000-20261203-075930.log": {
    "error": "unknown",
    "fps_median": 30.0,
@@ -6853,6 +8844,28 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35791702/010074F013262000-20261203-075930.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 720896,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 8,
+   "title_id": "010074F013262000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35796962/0100606026F12000-20261202-192118.log.txt": {
+   "error": "unknown",
+   "fps_median": 24.9,
+   "game_build": 65536,
+   "log_app_version": "0.1.10",
+   "log_driver": "710_720_722_v4.7-sw",
+   "stage": 8,
+   "title_id": "0100606026F12000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35803347/01003D100E9C6000-20261203-124410.zip": {
    "error": "unknown",
    "fps_median": 45.5,
@@ -6861,6 +8874,17 @@
    "log_driver": "Turnip_27.0.0-R2",
    "stage": 8,
    "title_id": "01003D100E9C6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35803413/01001F5010DFA000-20261203-075022.log.txt": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 262144,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01001F5010DFA000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -6886,6 +8910,50 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35808357/01004D300C5AE000-20261203-164536.log.txt": {
+   "error": "unknown",
+   "fps_median": 38.0,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "system",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35808358/01004D300C5AE000-20261203-165119.log.txt": {
+   "error": "unknown",
+   "fps_median": 28.9,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35808359/01004D300C5AE000-20261203-164654.log.txt": {
+   "error": "unknown",
+   "fps_median": 46.5,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35808360/01004D300C5AE000-20261203-165710.log.txt": {
+   "error": "unknown",
+   "fps_median": 28.8,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35808412/010093801237C000-20261203-031938.log": {
    "error": "crash-game-null",
    "fps_median": 117.9,
@@ -6894,6 +8962,17 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "010093801237C000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35812288/0.zip": {
+   "error": "crash-game-jump",
+   "fps_median": 59.8,
+   "game_build": 2031616,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V38",
+   "stage": 8,
+   "title_id": "01006A800016E000",
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
@@ -6919,6 +8998,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35814603/0100C49025D3E000-20261203-162843.log.txt": {
+   "error": "unknown",
+   "fps_median": 59.9,
+   "game_build": 524288,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100C49025D3E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35816140/0100BC0018138000-20261203-214508.zip": {
    "error": "unknown",
    "fps_median": 60.1,
@@ -6940,6 +9030,39 @@
    "title_id": "0100606026F12000",
    "verdict": "driver lost",
    "verdict_kind": "driver_lost"
+  },
+  "https://github.com/user-attachments/files/35817641/0100606026F12000-20261203-192432.log": {
+   "error": "unknown",
+   "fps_median": 29.9,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "0100606026F12000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35818002/01007EF00011E000-20261203-062037.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35820323/010057D006492000-20261203-230903.log.txt": {
+   "error": "unknown",
+   "fps_median": 29.9,
+   "game_build": 327680,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010057D006492000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35822319/0100A6301214E000-20261203-095002.log": {
    "error": "crash-mod",
@@ -6985,6 +9108,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35826990/010003F003A34000-20261203-224830.log": {
+   "error": "unknown",
+   "fps_median": 27.3,
+   "game_build": 131072,
+   "log_app_version": "0.1.11",
+   "log_driver": "PanVK_faux123_v1.1.9",
+   "stage": 8,
+   "title_id": "010003F003A34000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35827275/0100DCA0064A6000-20261203-193754.log": {
    "error": "crash-game",
    "fps_median": 59.9,
@@ -7018,6 +9152,28 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35831128/odyssey-0.1.11-385-retest-logs.zip": {
+   "error": "unknown",
+   "fps_median": 59.6,
+   "game_build": 393216,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100000000010000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35831704/010051C0134F8000-20261203-150244.zip": {
+   "error": "unknown",
+   "fps_median": 29.8,
+   "game_build": 1048576,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T29_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010051C0134F8000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35835172/0100152000022000-20261203-194734.log": {
    "error": "unknown",
    "fps_median": 60.0,
@@ -7039,6 +9195,28 @@
    "title_id": "01005A20190A6000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35839589/010051F0207B2000-20261203-172247.log.txt": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 262144,
+   "log_app_version": "0.1.10",
+   "log_driver": "RADV_Xclipse_Wayland_Mesa_27.0.0-devel-cc87fdf_",
+   "stage": 8,
+   "title_id": "010051F0207B2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35840546/010074F013262000-20261203-161222.log": {
+   "error": "crash-game-null",
+   "fps_median": 29.7,
+   "game_build": 720896,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010074F013262000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
   },
   "https://github.com/user-attachments/files/35840548/010074F013262000-20261203-154248.log": {
    "error": "unknown",
@@ -7062,6 +9240,28 @@
    "verdict": "driver lost",
    "verdict_kind": "driver_lost"
   },
+  "https://github.com/user-attachments/files/35841216/010012101468C000-20261203-171744.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 0,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_27.0.0-R2-Oneui",
+   "stage": 8,
+   "title_id": "010012101468C000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35841397/01007EF00011E000-20261203-202716.log": {
+   "error": "crash-game",
+   "fps_median": 30.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T29_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/35841530/01007EF00011E000-20261203-202716.log": {
    "error": "crash-game",
    "fps_median": 30.0,
@@ -7072,6 +9272,17 @@
    "title_id": "01007EF00011E000",
    "verdict": "crashed",
    "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35842889/01004D300C5AE000-20261203-184332.log": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01004D300C5AE000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35842961/01004D300C5AE000-20261203-184332.log": {
    "error": "unknown",
@@ -7106,6 +9317,17 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35850816/010035F022078000-20261204-102234.log": {
+   "error": "unknown",
+   "fps_median": 38.7,
+   "game_build": 0,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_v26.3.0-R1",
+   "stage": 8,
+   "title_id": "010035F022078000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35851552/01002C9022770000-20261204-091206.log": {
    "error": "unknown",
    "fps_median": 38.3,
@@ -7114,6 +9336,17 @@
    "log_driver": "Mesa_Turnip_v27.0.0-20261116-r2-8G2-OneUI",
    "stage": 8,
    "title_id": "01002C9022770000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35851655/db.zip": {
+   "error": "unknown",
+   "fps_median": 55.7,
+   "game_build": 0,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_27.0.0-R2-Oneui",
+   "stage": 8,
+   "title_id": "010035F022078000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -7139,6 +9372,39 @@
    "verdict": "host FATAL",
    "verdict_kind": "host_fatal"
   },
+  "https://github.com/user-attachments/files/35857480/0100BC0018138000-20261204-015934.log": {
+   "error": "unknown",
+   "fps_median": 59.6,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "891.17",
+   "stage": 8,
+   "title_id": "0100BC0018138000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35857484/0100BC0018138000-20261204-015550.log": {
+   "error": "unknown",
+   "fps_median": 54.5,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "891.17",
+   "stage": 8,
+   "title_id": "0100BC0018138000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35857487/0100BC0018138000-20261204-011904.log": {
+   "error": "unknown",
+   "fps_median": 53.6,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "0100BC0018138000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35858126/01004A4010FEA000-20261204-042817.log": {
    "error": "crash-cpu",
    "fps_median": 30.0,
@@ -7160,6 +9426,28 @@
    "title_id": "010003F003A34000",
    "verdict": "crashed",
    "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35859582/010003F003A34000-20261204-141547.log": {
+   "error": "crash-abort",
+   "fps_median": 43.0,
+   "game_build": 131072,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010003F003A34000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35862550/kirby_01007e3006dda000_prewarm_off_log.txt": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 393216,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T28-toasted_Mr_Purple_666_",
+   "stage": 6,
+   "title_id": "01007E3006DDA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35862551/kirby_01007e3006dda000_prewarm_oom_log.txt": {
    "error": "unknown",
@@ -7194,8 +9482,74 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35865630/01007EF00011E000-20261204-143340.log.zip": {
+   "error": "unknown",
+   "fps_median": 30.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Adreno_Driver_25.1.0-devel-Unified_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35871612/01006A800016E000-20261204-095414.zip": {
    "failed": "download: HTTP 404"
+  },
+  "https://github.com/user-attachments/files/35876750/010057D006492000-20261204-225147.log.txt": {
+   "error": "unknown",
+   "fps_median": 22.4,
+   "game_build": 327680,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010057D006492000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35876758/010057D006492000-20261204-225409.log.txt": {
+   "error": "unknown",
+   "fps_median": 22.9,
+   "game_build": 327680,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010057D006492000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35876762/010057D006492000-20261204-225547.log.txt": {
+   "error": "unknown",
+   "fps_median": 29.8,
+   "game_build": 327680,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010057D006492000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35877601/010057D006492000-20261204-230911.log.txt": {
+   "error": "unknown",
+   "fps_median": 21.9,
+   "game_build": 327680,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010057D006492000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35877618/010057D006492000-20261204-231136.log.txt": {
+   "error": "unknown",
+   "fps_median": 29.6,
+   "game_build": 327680,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010057D006492000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
   },
   "https://github.com/user-attachments/files/35879470/0100C49025D3E000-20261204-124451.log.txt": {
    "error": "unknown",
@@ -7230,6 +9584,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35882438/01007EF00011E000-20261204-111921.log": {
+   "error": "unknown",
+   "fps_median": 60.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35882782/0100F43008C44000-20261204-131634.log.1.txt": {
    "error": "unknown",
    "fps_median": 30.2,
@@ -7238,6 +9603,28 @@
    "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
    "stage": 8,
    "title_id": "0100F43008C44000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35883435/010065301A2E0000-20261204-230945.log": {
+   "error": "gpu-hang",
+   "fps_median": null,
+   "game_build": 196608,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_27.0.0-R2",
+   "stage": 7,
+   "title_id": "010065301A2E0000",
+   "verdict": "driver lost",
+   "verdict_kind": "driver_lost"
+  },
+  "https://github.com/user-attachments/files/35883488/010065301A2E0000-20261204-231035.log": {
+   "error": "unknown",
+   "fps_median": null,
+   "game_build": 196608,
+   "log_app_version": "0.1.11",
+   "log_driver": "v863.1",
+   "stage": 8,
+   "title_id": "010065301A2E0000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -7324,6 +9711,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35908330/01007EF00011E000-20261202-110003.log": {
+   "error": "unknown",
+   "fps_median": 45.0,
+   "game_build": 1114112,
+   "log_app_version": "0.1.10",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35909250/01006F8002326000-20261205-201321.log.txt": {
    "error": "unknown",
    "fps_median": 53.8,
@@ -7368,6 +9766,20 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35911807/20261130-140333.zip": {
+   "failed": "digest exit 2"
+  },
+  "https://github.com/user-attachments/files/35912322/01009CC00C97C000-20261205-081445.log.txt": {
+   "error": "unknown",
+   "fps_median": 30.3,
+   "game_build": 393216,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01009CC00C97C000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35912752/010076F0049A2000-20261205-083335.log": {
    "error": "unknown",
    "fps_median": 60.0,
@@ -7376,6 +9788,28 @@
    "log_driver": "RADV_Xclipse_Wayland_Mesa_27.0.0-devel-cc87fdf_",
    "stage": 8,
    "title_id": "010076F0049A2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35912754/010076F0049A2000-20261205-083335.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "RADV_Xclipse_Wayland_Mesa_27.0.0-devel-cc87fdf_",
+   "stage": 8,
+   "title_id": "010076F0049A2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35912834/01009CC00C97C000-20261205-083014.log.txt": {
+   "error": "unknown",
+   "fps_median": 30.1,
+   "game_build": 393216,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01009CC00C97C000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -7390,6 +9824,28 @@
    "verdict": "host FATAL",
    "verdict_kind": "host_fatal"
   },
+  "https://github.com/user-attachments/files/35916382/010028600EBDA000-20261205-131815.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 262144,
+   "log_app_version": "0.1.11",
+   "log_driver": "TurnipZ_v0.5.0",
+   "stage": 8,
+   "title_id": "010028600EBDA000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35918425/Log1TOTK.log": {
+   "error": "unknown",
+   "fps_median": 26.1,
+   "game_build": 720896,
+   "log_app_version": "0.1.11",
+   "log_driver": "RADV_Xclipse_Mesa_27.0.0-devel-cc87fdf_",
+   "stage": 8,
+   "title_id": "0100F2C0115B6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35918693/01003D100E9C6000-20261205-183020.log": {
    "error": "unknown",
    "fps_median": 59.5,
@@ -7400,6 +9856,17 @@
    "title_id": "01003D100E9C6000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35919990/0100ECD018EBE000-20261206-035109.log": {
+   "error": "game-abort",
+   "fps_median": 30.0,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100ECD018EBE000",
+   "verdict": "host FATAL",
+   "verdict_kind": "host_fatal"
   },
   "https://github.com/user-attachments/files/35920032/01007EF00011E000-20261206-035040.txt": {
    "error": "unknown",
@@ -7492,6 +9959,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35940129/01007EF00011E000-20261206-153531.log": {
+   "error": "crash-game",
+   "fps_median": 61.7,
+   "game_build": 1114112,
+   "log_app_version": "0.1.11",
+   "log_driver": "PanVK_faux123_v1.1.9",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/35940254/01007EF00011E000-20261206-153531.log": {
    "error": "crash-game",
    "fps_median": 61.7,
@@ -7503,6 +9981,17 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35942030/01007EF00011E000-20261206-075833.log": {
+   "error": "unknown",
+   "fps_median": 29.9,
+   "game_build": 1114112,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35943811/0100535012974000-20261206-172249.1.log": {
    "error": "unknown",
    "fps_median": 59.8,
@@ -7513,6 +10002,9 @@
    "title_id": "0100535012974000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35950313/010028600EBDA000_saves.zip": {
+   "failed": "digest exit 2"
   },
   "https://github.com/user-attachments/files/35951350/01006A800016E000-20261206-133138.log": {
    "error": "crash-game-jump",
@@ -7536,6 +10028,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35953630/0100F2C0115B6000-20261205-091949.log": {
+   "error": "unknown",
+   "fps_median": 20.2,
+   "game_build": 720896,
+   "log_app_version": "0.1.11",
+   "log_driver": "RADV_Xclipse_Mesa_27.0.0-devel-cc87fdf_",
+   "stage": 8,
+   "title_id": "0100F2C0115B6000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/35953633/01008CF01BAAC000-20261205-132349.log": {
    "error": "unknown",
    "fps_median": 30.1,
@@ -7546,6 +10049,17 @@
    "title_id": "01008CF01BAAC000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35955609/01007EF00011E000-20261206-200433.log": {
+   "error": "crash-game-null",
+   "fps_median": 30.5,
+   "game_build": 1114112,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
   },
   "https://github.com/user-attachments/files/35955802/01007EF00011E000-20261206-200433.zip": {
    "error": "crash-game-null",
@@ -7569,6 +10083,42 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/35957163/010018E011D92000-20261206-210605.log.txt": {
+   "error": "crash-game",
+   "fps_median": null,
+   "game_build": 393216,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 7,
+   "title_id": "010018E011D92000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35958081/01007EF00011E000-20261206-194754.log": {
+   "error": "unknown",
+   "fps_median": 60.1,
+   "game_build": 1114112,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39-patched",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35959403/0100ECD018EBE000-20261206-165451.zip": {
+   "error": "gpu-hang",
+   "fps_median": 60.5,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "Mesa_Turnip_Driver_v25.3.0-R5._Auto",
+   "stage": 8,
+   "title_id": "0100ECD018EBE000",
+   "verdict": "driver lost",
+   "verdict_kind": "driver_lost"
+  },
+  "https://github.com/user-attachments/files/35959408/0100ECD018EBE000.zip": {
+   "failed": "digest exit 2"
+  },
   "https://github.com/user-attachments/files/35961850/log.zip": {
    "failed": "not a run log"
   },
@@ -7580,6 +10130,39 @@
    "log_driver": "Balemuni_Apex_v2_Universal_Adreno_6xx_7xx_8xx_Android_13_b9a2bf3",
    "stage": 8,
    "title_id": "01001BB01E8E2000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35967556/01001BB01E8E2000-20261205-230039.log": {
+   "error": "crash-game",
+   "fps_median": 55.9,
+   "game_build": 131072,
+   "log_app_version": "0.1.11",
+   "log_driver": "Balemuni_Apex_v2_Universal_Adreno_6xx_7xx_8xx_Android_13_b9a2bf3",
+   "stage": 8,
+   "title_id": "01001BB01E8E2000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
+  "https://github.com/user-attachments/files/35967558/01001BB01E8E2000-20261205-232021-1.log": {
+   "error": "unknown",
+   "fps_median": 59.8,
+   "game_build": 131072,
+   "log_app_version": "0.1.11",
+   "log_driver": "Balemuni_Apex_v2_Universal_Adreno_6xx_7xx_8xx_Android_13_b9a2bf3",
+   "stage": 8,
+   "title_id": "01001BB01E8E2000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35971689/0.zip": {
+   "error": "crash-game-null",
+   "fps_median": null,
+   "game_build": 196608,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 7,
+   "title_id": "01008DD013200000",
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
@@ -7615,6 +10198,28 @@
    "title_id": "0100A250097F0000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35982399/01007EF00011E000-20261207-081911.log": {
+   "error": "unknown",
+   "fps_median": 61.2,
+   "game_build": 1114112,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "01007EF00011E000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/35982403/010018E011D92000-20261207-081851.log": {
+   "error": "crash-game-null",
+   "fps_median": 8.3,
+   "game_build": 393216,
+   "log_app_version": "0.1.11",
+   "log_driver": "system",
+   "stage": 8,
+   "title_id": "010018E011D92000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
   },
   "https://github.com/user-attachments/files/35982762/01007EF00011E000-20261206-153531.log": {
    "error": "crash-game",
@@ -7666,6 +10271,17 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/35997490/010035F022078000-20261207-182727.log": {
+   "error": "unknown",
+   "fps_median": 29.7,
+   "game_build": 327680,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "010035F022078000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/36003978/0100BA4026E94000-20261207-213008.log": {
    "error": "unknown",
    "fps_median": 43.6,
@@ -7688,6 +10304,28 @@
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
+  "https://github.com/user-attachments/files/36007623/0100BA4026E94000-20261208-041120.log": {
+   "error": "unknown",
+   "fps_median": 60.1,
+   "game_build": 65536,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "0100BA4026E94000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/36010465/0100535012974000-20261207-212521.log": {
+   "error": "unknown",
+   "fps_median": 60.0,
+   "game_build": 589824,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_27.0.0-R2-Oneui",
+   "stage": 8,
+   "title_id": "0100535012974000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
   "https://github.com/user-attachments/files/36010490/0100152000022000-20261204-230548.log": {
    "error": "unknown",
    "fps_median": 60.0,
@@ -7707,6 +10345,39 @@
    "log_driver": "Mesa_Turnip_driver_v26.0.0_-_R8",
    "stage": 8,
    "title_id": "010055D009F78000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/36017587/t30-log.zip": {
+   "error": "gpu-hang",
+   "fps_median": 30.0,
+   "game_build": 0,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100276009872000",
+   "verdict": "driver lost",
+   "verdict_kind": "driver_lost"
+  },
+  "https://github.com/user-attachments/files/36020347/20261208.txt": {
+   "error": "unknown",
+   "fps_median": 14.0,
+   "game_build": 393216,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T29_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100F43008C44000",
+   "verdict": "log cut short",
+   "verdict_kind": "cut_short"
+  },
+  "https://github.com/user-attachments/files/36024440/01006B601380E000-20261207-234407.log": {
+   "error": "unknown",
+   "fps_median": 59.9,
+   "game_build": 0,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Gen8_V39",
+   "stage": 8,
+   "title_id": "01006B601380E000",
    "verdict": "log cut short",
    "verdict_kind": "cut_short"
   },
@@ -7768,6 +10439,17 @@
    "verdict": "crashed",
    "verdict_kind": "crashed"
   },
+  "https://github.com/user-attachments/files/36095893/0100453019AA8000-20261209-204004.zip": {
+   "error": "crash-game-null",
+   "fps_median": 30.0,
+   "game_build": 131072,
+   "log_app_version": "0.1.11",
+   "log_driver": "Turnip_Adreno_Driver_T30_Mr_Purple_666_",
+   "stage": 8,
+   "title_id": "0100453019AA8000",
+   "verdict": "crashed",
+   "verdict_kind": "crashed"
+  },
   "https://github.com/user-attachments/files/36102809/0100152000022000-20261205-172253.log": {
    "error": "unknown",
    "fps_median": 51.8,
@@ -7781,8 +10463,17 @@
   },
   "https://github.com/user-attachments/files/36108932/log1.01002E7016C46000-20261207-201922.log.zip": {
    "failed": "digest exit 2"
+  },
+  "https://github.com/user-attachments/files/36108943/log2.nxnative.log.01002E7016C46000-20261207-214410.log.zip": {
+   "failed": "digest exit 2"
+  },
+  "https://github.com/user-attachments/files/36111200/log3.nxnative.log.01002E7016C46000-20261209-113818.log.zip": {
+   "failed": "digest exit 2"
+  },
+  "https://github.com/user-attachments/files/36111351/01002E7016C46000.zip": {
+   "failed": "digest exit 2"
   }
  },
- "since": "2026-12-10T05:40:51Z",
- "version": "d6430e15934b7dda"
+ "since": "2026-12-10T06:31:32Z",
+ "version": "9c362d9dd9149ae4"
 }

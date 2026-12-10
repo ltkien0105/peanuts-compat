@@ -64,7 +64,7 @@
   "driver.radv": "RADV",
   "driver.other": "Driver tuỳ chỉnh khác",
   "driver.unknown": "Không rõ",
-  "legend": "Chạy được: log tới vòng lặp khung hình của game và kết thúc không lỗi. Chạy chậm: như trên nhưng trung vị log dưới 20 fps. Lỗi: điều bản tóm tắt log của ứng dụng ghi nhận. Chưa rõ: log dừng trước khi game vẽ hình. Không có log: không đính kèm log chạy game. fps là trung vị các lần đo trong log, tính cả lúc tải.",
+  "legend": "Chạy được: log tới vòng lặp khung hình của game và kết thúc không lỗi. Chạy chậm: như trên nhưng trung vị log dưới 20 fps. Lỗi: điều bản tóm tắt log của ứng dụng ghi nhận. Chưa rõ: log dừng trước khi game vẽ hình. Không có log: không đính kèm log chạy game. fps là trung vị các lần đo trong log, tính cả lúc tải. Issue có nhiều log chạy game (thường là thử driver khác, gửi trong bình luận) có một hàng cho mỗi log, với driver mà log đó đã nạp.",
   "devices.intro": "Mọi báo cáo, nhóm theo chip rồi theo thiết bị: máy giống của bạn chạy thế nào?",
   "devices.reports": "{n} báo cáo",
   "doctor.title": "Log Doctor",
@@ -103,5 +103,8 @@
   "reason.not responding": "không phản hồi",
   "reason.host error": "lỗi host",
   "reason.game abort": "game tự dừng",
-  "doctor.cannot.too_big": "Tệp này lớn hơn 64 MiB, mức tối đa công cụ tóm tắt đọc."
+  "doctor.cannot.too_big": "Tệp này lớn hơn 64 MiB, mức tối đa công cụ tóm tắt đọc.",
+  "run.of": "log {run}/{runs}",
+  "driver.form_said": "form khai: {driver}",
+  "driver.mentions": "bình luận nhắc: {drivers}"
 }

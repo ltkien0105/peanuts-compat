@@ -64,7 +64,7 @@
   "driver.radv": "RADV",
   "driver.other": "Other custom",
   "driver.unknown": "Not known",
-  "legend": "Runs: the log reached the game's frame loop and ends with no error. Runs slow: the same with a log median under 20 fps. Fails: what the app's log digest said. Unclear: the log stops before the game draws. No log: no run log attached. fps is the median of the log's readings, loading included.",
+  "legend": "Runs: the log reached the game's frame loop and ends with no error. Runs slow: the same with a log median under 20 fps. Fails: what the app's log digest said. Unclear: the log stops before the game draws. No log: no run log attached. fps is the median of the log's readings, loading included. An issue with several run logs (often another driver, posted in a comment) has a row for each log, with the driver that log loaded.",
   "devices.intro": "Every report grouped by chip, then by device: how did a phone like yours do?",
   "devices.reports": "{n} reports",
   "doctor.title": "Log Doctor",
@@ -103,5 +103,8 @@
   "reason.not responding": "not responding",
   "reason.host error": "host error",
   "reason.game abort": "game abort",
-  "doctor.cannot.too_big": "This file is larger than 64 MiB, the most the digest reads."
+  "doctor.cannot.too_big": "This file is larger than 64 MiB, the most the digest reads.",
+  "run.of": "log {run} of {runs}",
+  "driver.form_said": "form: {driver}",
+  "driver.mentions": "comments mention: {drivers}"
 }

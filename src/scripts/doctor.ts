@@ -204,6 +204,7 @@ export function start(): void {
     const cls = classOf(result);
     const known = data.reports
       .filter((r) => r.title_id === tid && ((f.error && f.error !== 'unknown' && r.error === f.error) || r.cls === cls))
+      .filter((r, i, all) => all.findIndex((x) => x.issue === r.issue) === i)     // an issue with several matching run logs once
       .sort((a, b) => Number(b.state === 'open') - Number(a.state === 'open') || b.issue - a.issue)
       .slice(0, 20);
     const ul = $<HTMLUListElement>('[data-known]', out);

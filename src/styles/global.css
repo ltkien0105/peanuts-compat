@@ -25,6 +25,7 @@ h1 { font-size: 1.5rem; margin: 0.5rem 0; }
 h2 { font-size: 1.2rem; }
 .tid { font-size: 0.7em; color: var(--muted); font-weight: normal; }
 .muted { color: var(--muted); }
+.small { font-size: 0.85em; }
 .legend { font-size: 0.85rem; color: var(--muted); }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
