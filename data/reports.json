@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T06:51:16Z",
+ "generated": "2026-12-10T18:03:03Z",
  "upstream_commit": "663e598b3c9381410eae6ba66be1afe7dbf587ce",
  "records": [
   {
@@ -5805,7 +5805,7 @@
     "has-pr"
    ],
    "created": "2026-11-21T11:07:36Z",
-   "updated": "2026-12-09T00:50:07Z",
+   "updated": "2026-12-10T07:00:38Z",
    "title": "Breath of the Wild is stuck on the saving screen when saving.",
    "title_id": "01007EF00011E000",
    "game_version": "1.9.0",
@@ -5843,7 +5843,7 @@
     "has-pr"
    ],
    "created": "2026-11-21T11:07:36Z",
-   "updated": "2026-12-09T00:50:07Z",
+   "updated": "2026-12-10T07:00:38Z",
    "title": "Breath of the Wild is stuck on the saving screen when saving.",
    "title_id": "01007EF00011E000",
    "game_version": "1.9.0",
@@ -5881,7 +5881,7 @@
     "has-pr"
    ],
    "created": "2026-11-21T11:07:36Z",
-   "updated": "2026-12-09T00:50:07Z",
+   "updated": "2026-12-10T07:00:38Z",
    "title": "Breath of the Wild is stuck on the saving screen when saving.",
    "title_id": "01007EF00011E000",
    "game_version": "1.9.0",
@@ -5919,7 +5919,7 @@
     "has-pr"
    ],
    "created": "2026-11-21T11:07:36Z",
-   "updated": "2026-12-09T00:50:07Z",
+   "updated": "2026-12-10T07:00:38Z",
    "title": "Breath of the Wild is stuck on the saving screen when saving.",
    "title_id": "01007EF00011E000",
    "game_version": "1.9.0",
@@ -5957,7 +5957,7 @@
     "has-pr"
    ],
    "created": "2026-11-21T11:07:36Z",
-   "updated": "2026-12-09T00:50:07Z",
+   "updated": "2026-12-10T07:00:38Z",
    "title": "Breath of the Wild is stuck on the saving screen when saving.",
    "title_id": "01007EF00011E000",
    "game_version": "1.9.0",
@@ -5995,7 +5995,7 @@
     "has-pr"
    ],
    "created": "2026-11-21T11:07:36Z",
-   "updated": "2026-12-09T00:50:07Z",
+   "updated": "2026-12-10T07:00:38Z",
    "title": "Breath of the Wild is stuck on the saving screen when saving.",
    "title_id": "01007EF00011E000",
    "game_version": "1.9.0",
@@ -6033,7 +6033,7 @@
     "has-pr"
    ],
    "created": "2026-11-21T11:07:36Z",
-   "updated": "2026-12-09T00:50:07Z",
+   "updated": "2026-12-10T07:00:38Z",
    "title": "Breath of the Wild is stuck on the saving screen when saving.",
    "title_id": "01007EF00011E000",
    "game_version": "1.9.0",
@@ -6071,7 +6071,7 @@
     "has-pr"
    ],
    "created": "2026-11-21T11:07:36Z",
-   "updated": "2026-12-09T00:50:07Z",
+   "updated": "2026-12-10T07:00:38Z",
    "title": "Breath of the Wild is stuck on the saving screen when saving.",
    "title_id": "01007EF00011E000",
    "game_version": "1.9.0",
@@ -13018,10 +13018,11 @@
    "state": "open",
    "labels": [
     "bug",
+    "needs-retest",
     "logs-provided"
    ],
    "created": "2026-11-25T17:56:49Z",
-   "updated": "2026-12-10T00:57:42Z",
+   "updated": "2026-12-10T07:00:41Z",
    "title": "Zelda Breath Of The Wild v1.6 - Poco F7 Pro - Peanuts v1.0.8",
    "title_id": "01007EF00011E000",
    "game_version": "1.6.0",
@@ -15978,7 +15979,7 @@
     "logs-provided"
    ],
    "created": "2026-11-28T04:12:23Z",
-   "updated": "2026-12-09T07:31:13Z",
+   "updated": "2026-12-10T07:00:42Z",
    "title": "Final Fantasy Resonance: Audio Issues and Skipped Animations After Updating to Version 1.9",
    "title_id": "0100606026F12000",
    "game_version": "1.0.1",
@@ -18222,7 +18223,7 @@
     "performance"
    ],
    "created": "2026-12-01T05:59:42Z",
-   "updated": "2026-12-09T13:53:48Z",
+   "updated": "2026-12-10T07:00:43Z",
    "title": "Ranged moves can't lock on to a target",
    "title_id": "0100F43008C44000",
    "game_version": "2.0.2",
@@ -18262,7 +18263,7 @@
     "performance"
    ],
    "created": "2026-12-01T05:59:42Z",
-   "updated": "2026-12-09T13:53:48Z",
+   "updated": "2026-12-10T07:00:43Z",
    "title": "Ranged moves can't lock on to a target",
    "title_id": "0100F43008C44000",
    "game_version": "2.0.2",
@@ -23082,7 +23083,7 @@
     "logs-provided"
    ],
    "created": "2026-12-05T01:02:55Z",
-   "updated": "2026-12-09T17:37:25Z",
+   "updated": "2026-12-10T07:00:59Z",
    "title": "Nier Automata:the game spams the dodge",
    "title_id": "0100B8E016F76000",
    "game_version": "1.0.3",
@@ -25038,7 +25039,7 @@
     "logs-provided"
    ],
    "created": "2026-12-07T13:49:03Z",
-   "updated": "2026-12-08T14:07:01Z",
+   "updated": "2026-12-10T07:01:17Z",
    "title": "mario & luigi brothership Random crashing",
    "title_id": "01006D0017F7A000",
    "game_version": "1.0.1",
@@ -25332,10 +25333,10 @@
    "state": "open",
    "labels": [
     "bug",
-    "logs-provided"
+    "needs-logs"
    ],
    "created": "2026-12-08T15:58:18Z",
-   "updated": "2026-12-09T13:58:37Z",
+   "updated": "2026-12-10T11:11:53Z",
    "title": "Persona 5 royal",
    "title_id": "01005CA01580E000",
    "game_version": "1.0.2",
@@ -25350,15 +25351,15 @@
    "kind": [
     "Objects, characters, water or sky are black, missing or invisible"
    ],
-   "logs": 0,
+   "logs": 1,
    "title_from_log": false,
-   "log_driver": "",
-   "log_app_version": "",
-   "verdict": "",
-   "error": "",
-   "fps_median": null,
-   "stage": null,
-   "result": "No log",
+   "log_driver": "Turnip_Gen8_V39",
+   "log_app_version": "0.1.11",
+   "verdict": "log cut short",
+   "error": "unknown",
+   "fps_median": 59.2,
+   "stage": 8,
+   "result": "Runs",
    "run": 1,
    "runs": 1,
    "driver_mentions": []
@@ -25368,11 +25369,10 @@
    "url": "https://github.com/igawa6/peanuts-native/issues/2297",
    "state": "open",
    "labels": [
-    "bug",
-    "logs-provided"
+    "feature-request"
    ],
    "created": "2026-12-08T17:39:21Z",
-   "updated": "2026-12-09T13:58:42Z",
+   "updated": "2026-12-10T07:02:03Z",
    "title": "Currently, motion controls (accelerometer/gyroscope) in the Android build rely exclusively on the smartphone's built-in sensors.",
    "title_id": "0100000000010000",
    "game_version": "1.4.1",
@@ -25409,7 +25409,7 @@
     "needs-logs"
    ],
    "created": "2026-12-08T18:16:44Z",
-   "updated": "2026-12-09T13:58:46Z",
+   "updated": "2026-12-10T07:02:05Z",
    "title": "List of games that don't build with \"load NSP/XCI directly\" option",
    "title_id": "01007960049A0000",
    "game_version": "1.2",
@@ -25480,10 +25480,10 @@
    "state": "open",
    "labels": [
     "bug",
-    "logs-provided"
+    "needs-logs"
    ],
    "created": "2026-12-09T01:49:23Z",
-   "updated": "2026-12-09T13:59:11Z",
+   "updated": "2026-12-10T07:02:15Z",
    "title": "Mario Kart 8 crashes",
    "title_id": "0100152000022000",
    "game_version": "4.0.1",
@@ -25554,10 +25554,10 @@
    "state": "open",
    "labels": [
     "bug",
-    "logs-provided"
+    "needs-logs"
    ],
    "created": "2026-12-09T05:15:48Z",
-   "updated": "2026-12-09T13:59:30Z",
+   "updated": "2026-12-10T07:02:30Z",
    "title": "missing effects in TOTK",
    "title_id": "0100F2C0115B6000",
    "game_version": "1.4.3",
@@ -25591,10 +25591,10 @@
    "state": "open",
    "labels": [
     "bug",
-    "logs-provided"
+    "needs-logs"
    ],
    "created": "2026-12-09T05:35:41Z",
-   "updated": "2026-12-09T13:59:31Z",
+   "updated": "2026-12-10T07:02:33Z",
    "title": "Retroid Pocket Duo (Adreno 722): text box garbled or blank in Pokémon Brilliant Diamond and Shining Pearl on every driver",
    "title_id": "0100000011D90000",
    "game_version": "1.3.0",
@@ -25699,12 +25699,14 @@
   {
    "issue": 2400,
    "url": "https://github.com/igawa6/peanuts-native/issues/2400",
-   "state": "open",
+   "state": "closed",
    "labels": [
-    "bug"
+    "bug",
+    "non-adreno",
+    "logs-provided"
    ],
    "created": "2026-12-09T16:50:35Z",
-   "updated": "2026-12-09T17:02:34Z",
+   "updated": "2026-12-10T07:02:54Z",
    "title": "Cult of the Lamb: GPU image memory grows until Android kills the app (GPU-written images never evicted)",
    "title_id": "01002E7016C46000",
    "game_version": "1.5.28",
@@ -25741,10 +25743,11 @@
    "url": "https://github.com/igawa6/peanuts-native/issues/2425",
    "state": "open",
    "labels": [
-    "bug"
+    "bug",
+    "needs-logs"
    ],
    "created": "2026-12-09T20:53:55Z",
-   "updated": "2026-12-09T20:53:55Z",
+   "updated": "2026-12-10T07:03:04Z",
    "title": "Minecraft Dungeons II: second controller can't join (Start button does nothing)",
    "title_id": "0100A7C01B792000",
    "game_version": "1.1.3.0",
@@ -25760,6 +25763,114 @@
     "Controls, gyro or touch"
    ],
    "logs": 0,
+   "title_from_log": false,
+   "log_driver": "",
+   "log_app_version": "",
+   "verdict": "",
+   "error": "",
+   "fps_median": null,
+   "stage": null,
+   "result": "No log",
+   "run": 1,
+   "runs": 1,
+   "driver_mentions": []
+  },
+  {
+   "issue": 2485,
+   "url": "https://github.com/igawa6/peanuts-native/issues/2485",
+   "state": "open",
+   "labels": [
+    "bug"
+   ],
+   "created": "2026-12-10T09:35:56Z",
+   "updated": "2026-12-10T09:35:56Z",
+   "title": "The witcher 3",
+   "title_id": "01003FC01670C000",
+   "game_version": "1.10",
+   "app_version": "0.1.11",
+   "device": "AYN Thor",
+   "model": "Poco f7",
+   "chip": "Snapdragon 8s Gen 4 (Adreno 825)",
+   "ram": "12 GB",
+   "android": "Android 17",
+   "driver": "Turnip Gen8 by StevenMXZ (V-numbers, for example V39)",
+   "driver_version": "",
+   "kind": [
+    "Text, menus or videos look wrong"
+   ],
+   "logs": 0,
+   "title_from_log": false,
+   "log_driver": "",
+   "log_app_version": "",
+   "verdict": "",
+   "error": "",
+   "fps_median": null,
+   "stage": null,
+   "result": "No log",
+   "run": 1,
+   "runs": 1,
+   "driver_mentions": []
+  },
+  {
+   "issue": 2525,
+   "url": "https://github.com/igawa6/peanuts-native/issues/2525",
+   "state": "open",
+   "labels": [
+    "bug"
+   ],
+   "created": "2026-12-10T17:19:07Z",
+   "updated": "2026-12-10T17:30:51Z",
+   "title": "missing effects in TOTK",
+   "title_id": "0100F2C0115B6000",
+   "game_version": "1.4.3",
+   "app_version": "0.1.11",
+   "device": "Phone",
+   "model": "Moto Edge 30 Ultra",
+   "chip": "Snapdragon 8 Gen 1 or 8+ Gen 1 (Adreno 730)",
+   "ram": "12 GB",
+   "android": "Android 15",
+   "driver": "Another custom driver",
+   "driver_version": "any driver",
+   "kind": [
+    "Objects, characters, water or sky are black, missing or invisible"
+   ],
+   "logs": 2,
+   "title_from_log": false,
+   "log_driver": "TurnipZ_v0.5.0",
+   "log_app_version": "0.1.11",
+   "verdict": "log cut short",
+   "error": "unknown",
+   "fps_median": 30.0,
+   "stage": 8,
+   "result": "Runs",
+   "run": 1,
+   "runs": 1,
+   "driver_mentions": []
+  },
+  {
+   "issue": 2529,
+   "url": "https://github.com/igawa6/peanuts-native/issues/2529",
+   "state": "open",
+   "labels": [
+    "bug"
+   ],
+   "created": "2026-12-10T17:53:34Z",
+   "updated": "2026-12-10T17:55:12Z",
+   "title": "Pokemon Legends Arceus Analog Sticks not working",
+   "title_id": "01001F5010DFA000",
+   "game_version": "1.1.1",
+   "app_version": "0.1.11",
+   "device": "AYN Thor",
+   "model": "Ayn Thor Max 512",
+   "chip": "Snapdragon 8 Gen 2 (Adreno 740), as in the AYN Thor",
+   "ram": "16 GB",
+   "android": "Android 13",
+   "driver": "Turnip Gen8 by StevenMXZ (V-numbers, for example V39)",
+   "driver_version": "Turnip v27.0.0-R3 (Vulkan 1.4.368)",
+   "kind": [
+    "Controls, gyro or touch"
+   ],
+   "logs": 1,
    "title_from_log": false,
    "log_driver": "",
    "log_app_version": "",
